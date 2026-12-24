@@ -1,0 +1,5 @@
+// control: a page that only clears a canvas and waits for the GPU. Long waits here come from the machine, not from the game
+import {chromium} from 'playwright-core';
+const b=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-webgpu','--use-angle=metal','--mute-audio']});
+try{const p=await b.newPage({viewport:{width:640,height:360}});await p.goto(`${process.env.BASE||'http://localhost:5199/'}assets/materials.json`);
+console.log(process.argv[2]||'ctl',JSON.stringify(await p.evaluate(async sec=>{const a=await navigator.gpu.requestAdapter(),d=await a.requestDevice(),t=d.createTexture({size:[640,360],format:'rgba8unorm',usage:16});const L=[],T=performance.now();let n=0;while(performance.now()-T<sec*1000){const s=performance.now();const e=d.createCommandEncoder();e.beginRenderPass({colorAttachments:[{view:t.createView(),loadOp:'clear',storeOp:'store'}]}).end();d.queue.submit([e.finish()]);await d.queue.onSubmittedWorkDone();const m=performance.now()-s;n++;if(m>45)L.push([+((s-T)/1000).toFixed(1),Math.round(m)]);await new Promise(r=>setTimeout(r,4));}return{n,long:L.slice(0,40)};},+(process.argv[3]||60))));}finally{await b.close();}
