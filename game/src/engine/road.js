@@ -19,7 +19,7 @@ export function makeRoad(o){ const g=new THREE.PlaneGeometry(o.w,o.l,1,1).rotate
    const rough=vec3(fine.y.mul(.35).add(grit.x.mul(.5)),0,fine.z.mul(.35).add(grit.y.mul(.5))).mul(near).mul(.55); const flat=vec3(rip.x.add(rw.x).add(sin(q.z.mul(3).add(U.time.mul(2))).mul(.004)),0,rip.y.add(rw.y)); rn.assign(normalize(vec3(0,1,0).add(mix(rough,flat,pud)))); return vec4(max(base,0),1); })();
  m.roughnessNode=rg.clamp(.13,1); m.metalnessNode=float(0); m.normalNode=normalize(cameraViewMatrix.mul(vec4(rn,0)).xyz);
  const mesh=new THREE.Mesh(g,m); mesh.receiveShadow=true; mesh.frustumCulled=false;
- if(o.reflect){ const R=reflector({resolutionScale:o.reflect,bounces:false,generateMipmaps:false}); R.target.rotateX(-Math.PI/2); R.target.position.y=o.y||0; mesh.add(R.target); const base=R.uvNode; const off=rn.xz.mul(vec2(.55,1.1)); R.uvNode=base.add(vec2(off.x,off.y.abs()).mul(.12));
+ if(o.reflect){ const R=reflector({resolutionScale:o.reflect,bounces:false,generateMipmaps:false}); R.target.rotateX(-Math.PI/2); R.target.position.y=o.y||0; mesh.add(R.target); mesh.userData.free=()=>R.reflector.dispose(); const base=R.uvNode; const off=rn.xz.mul(vec2(.55,1.1)); R.uvNode=base.add(vec2(off.x,off.y.abs()).mul(.12));
    const b1=R.sample(R.uvNode),b2=R.sample(R.uvNode.add(vec2(.004,.012))),b3=R.sample(R.uvNode.add(vec2(-.004,.03))),b4=R.sample(R.uvNode.add(vec2(.002,.055))); const V=normalize(cameraPosition.sub(positionWorld)); const f=pow(saturate(dot(rn,V)).oneMinus(),5).mul(.96).add(.035);
    m.emissiveNode=mix(b1.rgb.add(b2.rgb).add(b3.rgb).add(b4.rgb).mul(.25).mul(.42).mul(U.wet),b1.rgb,rp).mul(f); mesh.userData.reflector=R; }
  return mesh; }

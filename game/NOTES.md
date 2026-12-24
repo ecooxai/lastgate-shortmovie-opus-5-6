@@ -52,6 +52,10 @@ This is not a real display's fps. `batch` waits once per 10 frames, `frame` wait
 | 10:28 | fixed in the chase: a dive that began close by had no target and turned the whole picture black (NaN) | the same seed plays through |
 | 10:36 | start screen pictures taken again with the new light; built version (24 MB) checked | flow 31 checks and gamepad script pass, bots win all five chapters (three on WebGL), no console errors |
 | 10:36 | long frames, built game | mixed. Clean runs show none over 37 ms at the start, but 3 of 8 startup runs and 2 of 5 chase runs had bunches of 100 to 800 ms frames, at a different time and chapter each run, with script time at 3 to 5 ms in the chase runs. Probably other programs using the GPU; not proven |
+| 10:46 | chase: rows across the whole road are always low enough to hop, nothing tall reaches into the open lane | 4,000 random rows per density: rows with no way through 662 and 699 before, 0 now |
+| 10:55 | heart: the two inner cage rings face the walkway instead of cutting the view; a thrown blade hits a kneeling giant's core; bike engine sound that follows speed (nobody has listened to it); soft flashes option | pictures and scripts |
+| 10:58 | a lost graphics device shows a message and a reload button instead of a frozen picture | `tools/lost.mjs`, 8 checks pass. WebGL with a real lost context; WebGPU only by calling the callback |
+| 11:05 | fixed: every chapter change leaked graphics memory (environment map generator, road mirror) | `tools/soak.mjs`: textures 36 to 106 in 6 rounds of 6 chapters before, 22 in every round now. Picture after a chapter change equals a direct load within 0.6 of 255 |
 
 ## Not tested
 A real gamepad, a real display's frame rate, other browsers, other GPUs, a human player. Sound was checked for names and peaks only; nobody has listened.
