@@ -46,6 +46,8 @@ This is not a real display's fps. `batch` waits once per 10 frames, `frame` wait
 | 10:08 | Titan sweeps and gunship bomb runs are marked as one strip instead of a heap of rings | pictures; bots finish ch2 and ch4, no errors |
 | 10:08 | shader warm-up is awaited behind the loading screen | built game, 720p, first 6 s of play, longest frame: WebGPU 583 to 585 ms before, none over 30 ms after; WebGL 253 and 176 ms before, 37 ms and none after |
 | 10:08 | balance, 4 runs each: weak bot (skill .3) and average bot (.6) | all 96 runs finished. Deaths, weak bot, easy/normal/hard: ch1 0/0/1, ch2 0/0/1, ch3 0/2/7, ch4 0/3/14. Average bot: 0, 2 (ch4), 6 |
+| 10:18 | far versions for six heavy models; far versions used at half the distance, and always in shadow and mirror when a model is over 20,000 triangles | avenue 3.36 to 2.35 M triangles. 1080p high, batch, WebGPU / WebGL ms, calm machine: avenue 7.7 / 8.8, tower 4.3 / 7.5, bridge 3.0 / 4.2, breach 5.0 / 6.9, Warden 6.6 / 7.8 |
+| 10:18 | avenue and breach brighter, nearer to the film; combat lights turned down to match; no hard white spots on wet ground | avenue mean brightness 47 to 54 before, 84 to 90 (film 82 to 116); breach about 65 before, 87 (film about 110). Worst washed-out picture: avenue 15.1 %, breach 11.7 % (7.1 % before, so a little worse). Bots win ch1, ch2 on WebGL and ch3 (hard), ch4 on WebGPU |
 
 ## Not tested
 A real gamepad, a real display's frame rate, other browsers, other GPUs, a human player. Sound was checked for names and peaks only; nobody has listened.
