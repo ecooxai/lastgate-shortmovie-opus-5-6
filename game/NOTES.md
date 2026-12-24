@@ -69,6 +69,7 @@ This is not a real display's fps. `batch` waits once per 10 frames, `frame` wait
 | 11:36 | the hero is not drawn while the camera is forced closer than 0.8 m | happens in 6 of 20,000 frames over five stages |
 | 11:42 | roof under a clear sky with the skyline sunk round it, bridge in gold haze, both after the film; start pictures for the two taken again | pictures beside the film. High 1080p, batch: roof WebGPU 3.5 ms, WebGL 4.3 ms; bridge 3.2 / 3.8 ms. Bots win roof (hard WebGPU, normal WebGL) and bridge (both), no errors |
 | 11:47 | avenue and chase in the film's light: warm glow at the end of the street instead of grey; new start pictures for avenue, chase, Endless | High 1080p, batch: avenue WebGPU 7.5 to 7.9 ms (3 runs; a fourth, earlier run gave 14.6 with stalls and is not counted, cause taken to be other load, not proven), WebGL 10.3; chase 7.4 / 8.9. Bots win avenue (normal WebGPU, hard WebGL) and chase (both), no errors |
+| 11:54 | the heart: a big star of branching plasma like the film's, cage struts turned behind it so it is never hidden | High 1080p, batch: WebGPU 2.7 ms, WebGL 3.3 ms, 78 draws. Bots win the last stage and the whole chapter (normal WebGPU, hard WebGL), no errors |
 
 ## Not tested
 A real gamepad, a real display's frame rate, other browsers, other GPUs, a human player. Sound was checked for names and peaks only; nobody has listened.
