@@ -98,12 +98,12 @@ function gripFast(SW,G,sh,off){ const sw=mm(SW,T(off,0,0)); const L=[SW[3]-sh[0]
   const t=Math.atan2(b,a)-Math.atan2(y[2],y[1]); const c=Math.cos(t),s=Math.sin(t); return mul3(sw,[1,0,0,0,0,c,-s,0,0,s,c,0],G); }
 const near=(M,sh,max)=>{const d=[M[3]-sh[0],M[7]-sh[1],M[11]-sh[2]],l=len(d);if(l>max){const k=max/l-1;M[3]+=d[0]*k;M[7]+=d[1]*k;M[11]+=d[2]*k;}return M;};
 // returns {list,J,SA,SB}. a: flat pose, root: ground matrix, dual: second sword in the left hand
-export function solve(a,root,{dual=false,sword=true,lookAt,lookW,crack}={}){ const rs=Math.hypot(root[0],root[4],root[8]); const H=toObj(a,root),ch=chestM(H); const shR=xp(ch,[-SHX,.222,-.012]),shL=xp(ch,[SHX,.222,-.012]); let SA=null,SB=null;
+export function solve(a,root,{dual=false,sword=true,lookAt,lookW,crack,armL}={}){ const rs=Math.hypot(root[0],root[4],root[8]); const H=toObj(a,root),ch=chestM(H); const shR=xp(ch,[-SHX,.222,-.012]),shL=xp(ch,[SHX,.222,-.012]); let SA=null,SB=null;
   if(sword){ const fk=mm(fkHand(ch,'R',H.armR),HANDSW),w=a[O.gr]; const D=norm(v3(a,O.sd)),want=near(mm(root,swordM(v3(a,O.sp),D,v3(a,O.se))),shR,(UA+FA_-.075)*rs);
     if(w>=.999)SA=want; else { // carried: position from the arm, direction from the pose
       const p=[0,1,2].map(i=>lerp(fk[3+i*4],want[3+i*4],w)); SA=want.slice();SA[3]=p[0];SA[7]=p[1];SA[11]=p[2]; }
     H.armR.hand=gripFast(SA,GR,shR,.02); 
     if(dual){ const f2=mm(fkHand(ch,'L',H.armL),HANDSWL),g=a[O.go],w2=near(mm(root,swordM(v3(a,O.off),norm(v3(a,O.od)),[0,1,0])),shL,(UA+FA_-.075)*rs); SB=w2.slice();for(let i=0;i<3;i++)SB[3+i*4]=lerp(f2[3+i*4],w2[3+i*4],g); H.armL.h='fist';H.armL.hand=gripFast(SB,GL,shL,.02); }
     else if(a[O.gl]>.02){ const M=near(gripFast(SA,GL,shL,-.095),shL,(UA+FA_-.02)*rs),g=a[O.gl]; if(g>.6){H.armL.h='fist';} if(g>.98)H.armL.hand=M; else {const f=fkHand(ch,'L',H.armL);H.armL.ik=[0,1,2].map(i=>lerp(f[3+i*4],M[3+i*4],g));} } }
-  if(lookAt){H.lookAt=lookAt;H.lookW=lookW??.6;} if(crack)H.crack=crack; const r=heroInst(H); r.SA=SA;r.SB=SB;r.H=H; return r; }
+  if(lookAt){H.lookAt=lookAt;H.lookW=lookW??.6;} if(crack)H.crack=crack; if(armL)H.armL={...H.armL,...armL}; const r=heroInst(H); r.SA=SA;r.SB=SB;r.H=H; return r; }
 export {euler};

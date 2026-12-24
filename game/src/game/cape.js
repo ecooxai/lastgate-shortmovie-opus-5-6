@@ -12,6 +12,8 @@ export class Cape{ constructor(scene){ const n=NX*NY; this.P=new Float32Array(n*
    this.glow=uniform(0); const V=normalize(cameraPosition.sub(positionWorld)); m.emissiveNode=vec3(.30,.02,.012).mul(pow(float(1).sub(dot(normalWorld,V).abs()),3)).mul(.10);
    const M=this.mesh=new THREE.Mesh(g,m);M.frustumCulled=false;M.castShadow=true;M.receiveShadow=true;scene.add(M); }
  reset(){this.first=true;}
+ // the whole sheet travels along with a vehicle
+ carry(dz){for(let i=2;i<this.P.length;i+=3){this.P[i]+=dz;this.Q[i]+=dz;}if(this.old)for(const a of this.old)a[2]+=dz;}
  anchor(J,i){const u=i/(NX-1)*2-1,s=u*Math.PI*.5;return xp(J.chest,[Math.sin(s)*.158,.268-.012*Math.abs(u),-.095+.10*(1-Math.cos(s))*.75]);}
  // wind in m/s, floor height under the hero
  update(J,dt,wind,floor=0,big=0){ const n=NX*NY,P=this.P,Q=this.Q,Cm=J.chest; const an=[];for(let i=0;i<NX;i++)an.push(this.anchor(J,i));

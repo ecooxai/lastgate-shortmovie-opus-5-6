@@ -1,7 +1,7 @@
 // plays the game with the same commands a person has. skill 0..1: how often it reacts to an attack
-import {wrap,hyp} from './math.js'; import {idle} from './input.js';
-export function makeBot({skill=.85,seed=1,tempo=1}={}){ let r=seed*7919%2147483647; const rnd=()=>(r=r*48271%2147483647)/2147483647; let cd=0,plan=null,seen=null,hold=0,hv=0;
- return W=>{ const c=idle(),P=W.player,dt=1/60; cd-=dt; if(hv>0){hv-=dt;c.held.heavy=true;} if(hold>0){hold-=dt;c.held.parry=true;} if(P.dead||P.cine)return c; const L=W.enemies.filter(e=>!e.dead&&!e.gone&&e.targetable!==false); const go=(p,m=1)=>{c.dir=Math.atan2(p[0]-P.pos[0],p[2]-P.pos[2]);c.mag=m;};
+import {wrap,hyp} from './math.js'; import {idle} from './input.js'; import {rideBot} from './ride.js';
+export function makeBot({skill=.85,seed=1,tempo=1}={}){ let r=seed*7919%2147483647; const rnd=()=>(r=r*48271%2147483647)/2147483647; const mem={}; let cd=0,plan=null,seen=null,hold=0,hv=0;
+ return W=>{ const c=idle(),P=W.player,dt=1/60; cd-=dt; if(hv>0){hv-=dt;c.held.heavy=true;} if(hold>0){hold-=dt;c.held.parry=true;} if(P.dead||P.cine)return c; if(P.ride)return rideBot(W,c,rnd,skill,mem); const L=W.enemies.filter(e=>!e.dead&&!e.gone&&e.targetable!==false); const go=(p,m=1)=>{c.dir=Math.atan2(p[0]-P.pos[0],p[2]-P.pos[2]);c.mag=m;};
   // danger first
   for(const e of L){ const k=e.threat?.(P); if(k){ if(k.t<.13&&seen!==k.id){seen=k.id;if(rnd()<skill){if(k.jump){c.hit.jump=true;return c;}if(!k.red&&rnd()<.4){c.hit.parry=true;hold=.05;return c;}c.hit.dodge=true;c.mag=1;c.dir=k.dir??Math.atan2(P.pos[0]-e.pos[0],P.pos[2]-e.pos[2])+(rnd()<.5?1.3:-1.3);return c;}} } }
   for(const s of W.shots)if(s.kind==='bolt'&&!s.back&&seen!==s){const d=Math.hypot(s.p[0]-P.pos[0],s.p[1]-P.pos[1]-1,s.p[2]-P.pos[2]);if(d<4.2){seen=s;if(rnd()<skill){if(rnd()<.6)c.hit.parry=true;else{c.hit.dodge=true;c.mag=1;c.dir=P.yaw+1.5;}return c;}}}
