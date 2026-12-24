@@ -56,7 +56,7 @@ export class Giant{ constructor(W,pos,o={}){ this.W=W;this.pos=[...pos];this.yaw
    this.rig=robotInst(p); if(this.leg.L<=0||this.leg.R<=0){} }
  draw(P){ const off=table.off.robot,W=this.W; const J=this.rig.J; let leg=null; for(const q of this.rig.list){ const c=q.cus; let fl=this.flash; if(this.fl.L||this.fl.R){ if(/thigh|shin|foot/.test(q.part)){const s=hyp(q.M[3]-J.footL[0],q.M[11]-J.footL[2])<hyp(q.M[3]-J.footR[0],q.M[11]-J.footR[2])?'L':'R';fl=Math.max(fl,this.fl[s]);} } fl*=.5; let b=c[1]; if(/shin|foot/.test(q.part)){const s=hyp(q.M[3]-J.footL[0],q.M[11]-J.footL[2])<hyp(q.M[3]-J.footR[0],q.M[11]-J.footR[2])?'L':'R';b=Math.max(b,(1-clamp(this.leg[s]/this.legHp))*.75);} P.put('r_'+q.part,q.M,off,this.seed,c[0],b,c[2],c[3],fl*.28); }
    if(this.dead)return; const e=J.eye,c=J.core; W.E.light(c[0]+J.coreDir[0]*1.5,c[1],c[2]+J.coreDir[2]*1.5,[1,.36,.1],20+26*this.core*this.open+10*this.core,24); W.E.light(e[0],e[1],e[2],[1,.4,.15],24,12);
-   if(this.drawBeam&&this.ai==='attack'&&this.beamP){const [a,b]=[J.core,this.beamP];const k=.85+.15*Math.sin(W.time*70);W.fx.line(a,b,.75*k,[7,2.0,.4]);W.fx.line(a,b,.26*k,[22,14,7]);W.fx.bolt(a,b,.05,[12,6,2],0,.02);}
+   if(this.drawBeam&&this.ai==='attack'&&this.beamP){const [a,b]=[J.core,this.beamP];const k=.85+.15*Math.sin(W.time*70);const g=W.fx.lens(a,b,6,.1),h=g*g;W.fx.line(a,b,.75*k*(.35+.65*g),[7*h,2*h,.4*h]);W.fx.line(a,b,.26*k*(.35+.65*g),[22*g,14*g,7*g]);W.fx.bolt(a,b,.05,[12,6,2],0,.02);}
    for(const s of['L','R'])if(this.leg[s]<=0&&Math.random()<.25){const p=J['knee'+s];W.fx.sparks(p,2,{c:[16,8,2],v:[1,5]});} }
  dispose(){} }
 const P_lock=(W,e)=>{if(W.player.lock===e||!W.player.lock)W.player.lock=e;};
