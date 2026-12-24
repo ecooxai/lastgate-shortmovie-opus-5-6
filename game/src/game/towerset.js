@@ -13,6 +13,8 @@ export const office={ bundles:['avenue','ship'],bed:{rain:.16,wind:.12,war:.2}, 
   for(let i=0;i<30;i++)for(const s of[-1,1]){const z=ZA+1.5+i*BAY,M=mul3(T(s*HX,Y,z),s>0?RY(0):RY(180)); l.put('w_bay',M);l.put('w_bay',mul3(T(0,5.7,0),M)); if(i<20)for(let k=0;k<2;k++)G.add(s*(HX+.02),Y+.12+k*5.7,z,BAY-.16,CEIL-.36);else l.put('w_wall',mul3(T(s*(HX-.16),Y,z),RY(90)));}
   for(let i=0;i<9;i++)for(const [z,f] of[[ZA,0],[ZD,0],[ZB,1],[ZC,1]]){const x=-12.6+i*3.0-.0;if(f&&Math.abs(x)<3.2){continue;}l.put('w_wall',T(x,Y,z));if(z===ZB||z===ZC)l.put('w_wall',mul3(T(x,Y+5.7,z),RY(0)));}
   for(const z of[ZB,ZC]){l.put('w_head',T(0,Y+3.5,z));l.put('w_head',T(0,Y+5.1,z));l.put('w_head',T(0,Y+6.9,z));l.put('w_head',T(0,Y+8.7,z));l.put('w_head',T(0,Y+9.7,z));}
+  // the partitions, dressed on the side that is seen: [z, facing]
+  { const q=rng(41),kinds=['w_shelf','w_screen','w_board','w_shelf',null];let n=2; for(const [z,d,door,hi] of[[ZA,1,0,0],[ZB,-1,1,0],[ZB,1,1,1],[ZC,-1,1,1]])for(let i=0;i<9;i++){const x=-12.6+i*3;if(door&&Math.abs(x)<3.2)continue; const M=mul3(T(x,Y,z),RY(d>0?0:180)); const k=kinds[n++%5];if(k!=='w_shelf')l.put('w_dado',M,{seed:q()*60}); if(k)l.put(k,mul3(M,T((q()-.5)*.5,0,0)),{seed:q()*60,heat:k==='w_screen'?.55+.3*q():1}); if(!hi)l.put('w_duct',mul3(M,T(0,CEIL-.42,0)),{seed:q()*60}); } }
   // ceilings
   for(let x=-10.5;x<14;x+=7)for(let z=ZA+3;z<ZD;z+=6){const b=z>ZB&&z<ZC;l.put('w_ceil',T(x,Y+(b?HIGH:CEIL),z));}
   // zone A and C: columns, lamps
