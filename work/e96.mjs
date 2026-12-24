@@ -1,0 +1,3 @@
+import R from './ed.mjs';
+R('js/world.mjs',[["if(o.part>=6||o.part===1||!o.part)","if(o.part>=6||o.part===1||o.part===4||!o.part)",2]]);
+R('js/shots4.mjs',[["  const cam={p:key([[93,[3.6,.50,Z4-15.5]]","  // the child in the yellow coat: frozen under it, looking up, until the foot comes down\n  {const go=Math.max(0,t-Tf-.12),sp=go*2.5;const tn=ss(Tf+.02,Tf+.30,t);ex.push({hood:1,mesh:'cr7'+(go>0?Math.floor((sp%1)*6)%6:1),mat:'rcoat',M:mul3(T(.55+.35*go,go>0?.04*Math.abs(Math.sin(sp*6.283)):0,Z4-9.6-4.3*go),RY(8+168*tn),S(1)),seed:3,hx:lerp(-26,4,tn),hy:0});}\n  const cam={p:key([[93,[3.6,.50,Z4-15.5]]"]]);

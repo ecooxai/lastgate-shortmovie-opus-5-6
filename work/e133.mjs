@@ -1,0 +1,2 @@
+import R from './ed.mjs';
+R('work/extend.mjs',[["\nconst KR=5","\n// the torn plate meets the road in 42 (video 101.40)\nconst plate=T=>{const y=T-101.40;if(y<0||y>1.4)return 0;let v=.16*Math.exp(-y*30)*rn()+.30*Math.exp(-y*12)*Math.sin(6.2832*(58*y+1.5*(1-Math.exp(-y*40))));for(const[f,a,d]of[[212,.11,5],[347,.09,6],[561,.07,8],[893,.05,11],[1420,.035,15]])v+=a*Math.exp(-y*d)*Math.sin(6.2832*f*y);const z=y-.21;if(z>0)v+=.09*Math.exp(-z*16)*Math.sin(6.2832*301*z)+.05*Math.exp(-z*40)*rn();return v*32768;};\nconst KR=5"],["+tear(T)*1.4;","+tear(T)*1.4+plate(T);"]]);

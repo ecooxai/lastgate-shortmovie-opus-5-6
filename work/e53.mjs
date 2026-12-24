@@ -1,0 +1,4 @@
+import R from './ed.mjs';
+R('js/shots4.mjs',[["import {Debris,dustRing,fireball,fire} from './fx.mjs'","import {Debris,dustRing,fireball,fire,impact} from './fx.mjs'"]]);
+R('js/shots.mjs',[["[27.12,{...beamPose(RZ11),pel:[0,3.55,1.3]","[26.80,{...beamPose(RZ11),pel:[0,4.35,.35],pelR:[25,4,6],spine:[23,5,8],head:[26,8,12],armL:{sh:[-46,0,36],el:30,curl:[22,22,22,22,16]},legL:{p:[2.3,.1,-4.2],r:[71,8,0]},legR:{p:[-2.3,.1,-4.5],r:[73,-8,0]}},'l'],[27.12,{...beamPose(RZ11),pel:[0,3.55,1.3]"]]);
+let fs=(await import('fs')).default,f='js/shots5.mjs',L=fs.readFileSync(f,'utf8').split('\n'),i=L.findIndex(l=>l.startsWith(" add_('55_swing'"));let j=i;while(!L[j].includes('vols:()=>[]'))j++;if(j>i+3)throw 1;L[j]=L[j].replace('vols:()=>[]',"vols:tt=>impact({t:HT5,p:[-14,75,Z5-2],R:13,n:14,sigma:.55,life:3.4,seed:10},tt)");fs.writeFileSync(f,L.join('\n'));console.log('55 ok');

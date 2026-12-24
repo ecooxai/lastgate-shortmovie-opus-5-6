@@ -1,0 +1,35 @@
+// THE HUNT: effects. local time = film time - 30
+import * as Y from './synth.mjs'; import {impact,debris,whoosh,servo,roar,beam,hum,ignite,clink,glass,slice,windBed,fireBed,splash,breath,heart,explosion,farwar,ring} from './sfx.mjs'; const {SR,TAU,Bus,noise,biquad,svf,env,sat,mixInto,rnd,metal,sub}=Y; const {sin,exp,min,max}=Math; const N=d=>new Float32Array(d*SR|0);
+// turbine bike: whine stack that follows a throttle curve, with air roar under it
+function engine(b,t,d,v,rpm,pan=0){for(const p of[-.45,.45]){const a=N(d);const ph=[0,0,0,0];for(let i=0;i<a.length;i++){const u=i/SR,r=rpm(u);const f=62+150*r;for(let k=0;k<4;k++)ph[k]+=f*[1,2.01,7.03,11.1][k]*(1+.004*sin(u*31+p*4))/SR;a[i]=(((ph[0]%1)*2-1)*.5+((ph[1]%1)*2-1)*.3+sin(TAU*ph[2])*.16*r+sin(TAU*ph[3])*.10*r)*(.25+.75*r);}const n=noise(d);svf(n,u=>400+2600*rpm(u),1.1,'bp');env(n,u=>.2+.8*rpm(u));mixInto(a,n,1.7);svf(a,u=>500+4200*rpm(u),.8);env(a,u=>min(1,u*20)*min(1,(d-u)*12));b.mono(sat(a,1.8),t,v*.17,max(-1,min(1,pan+p)));}}
+// hunter scream: metallic, bending formants, stereo pass
+export function scream(b,t,d,v,o={}){const f0=o.f||340;for(const p of[-.3,.3]){const a=N(d);let q=0,r=0,s=0;for(let i=0;i<a.length;i++){const u=i/SR,x=u/d;const f=f0*(1+1.3*Math.sin(Math.PI*Math.pow(x,.6))+.07*sin(u*71))*(o.dop?1.18-.36*x:1);q+=f/SR;r+=f*1.41/SR;s+=(43+17*sin(u*6))/SR;a[i]=(((q%1)*2-1)*.5+((r%1)*2-1)*.35+(rnd()*2-1)*.3)*(.55+.45*sin(TAU*s));}const c=a.slice();svf(a,u=>1100+900*sin(u*9+p*5),2.2,'bp');svf(c,u=>2700+700*sin(u*13),2.6,'bp');mixInto(a,c,.8);env(a,u=>min(1,u*30)*Math.pow(max(0,1-u/d),.8));b.mono(sat(a,2.6),t,v*.42,max(-1,min(1,(o.pan||0)+p)));}}
+const lanceS=(b,t,v,pan)=>{const a=noise(.3);svf(a,u=>6500*exp(-u*13)+300,1.6,'bp');env(a,u=>min(1,u*600)*exp(-u*13));b.mono(sat(a,3),t-.03,v*.5,pan);impact(b,t+.02,v*.8,{f0:4600,k:6,d:1.2,s0:110,s1:42,debris:.7,pan});};
+export function sfx2(len=30.6){ const S={dry:new Bus(len),wet:new Bus(len),amb:new Bus(len)}; Y.reseed(991); const D=S.dry,A=S.amb,Q=S.wet;
+ windBed(A,0,4.2,.35,260);farwar(A,0,4,.5);fireBed(A,0,4,.4,-.4);fireBed(A,0,4,.3,.5);windBed(A,10.3,13,.8,520);windBed(A,26.2,3.9,.4,240);
+ // 1 eye
+ for(const t of[.05,.62])impact(D,t,.20,{f0:1300,k:20,d:.25,s0:100,s1:58,sub:.5});breath(D,.52,.4,.35,0);
+ clink(D,.48,.6,-.1);hum(D,.50,.10,1.2,90);clink(D,.64,.5,.1);hum(D,.66,.12,1.4,96);servo(D,.72,.5,.5,70,120,0);hum(D,.93,1.4,1.0,74);for(let i=0;i<5;i++)scream(Q,1.25+i*.21,.7,.10+.035*i,{f:420+60*i,pan:-.6+.3*i});whoosh(D,1.6,1.0,.8,{f0:180,f1:900,peak:.9});
+ // 2 bike
+ whoosh(D,2.42,.35,.6,{f0:500,f1:1800});impact(D,2.82,.35,{f0:900,k:14,d:.5,s0:70,s1:50});clink(D,2.95,.5,.2);servo(D,3.02,.28,.5,140,260,.1);clink(D,3.30,.8,.1);impact(Q,3.36,.8,{f0:3000,k:6,d:1.4,s0:100,s1:44});engine(D,3.34,.9,1.0,u=>min(1,u<.12?u*5:.45+.35*u));scream(Q,3.0,.8,.3,{pan:.6,f:380});
+ // 3 launch
+ engine(D,4.18,3.7,1.15,u=>min(1,.45+u*.55)-.10*Math.max(0,sin(u*4.6)),-.05);whoosh(D,4.15,.9,1.4,{f0:200,f1:3000,peak:.35,p0:-.5,p1:.8});[34.85,35.2,35.62,35.98,36.35,36.72,37.05,37.4].forEach((t,i)=>lanceS(Q,t-30,.9+.03*i,i%2?.55:-.55));for(let i=0;i<4;i++)scream(Q,4.7+i*.72,.8,.42,{pan:i%2?-.7:.7,f:330+40*i,dop:1});for(let i=0;i<9;i++)whoosh(D,4.6+i*.36,.3,.5,{f0:300,f1:1600,p0:i%2?-.9:.9,p1:i%2?.9:-.9});
+ // 4 tower
+ glass(D,7.82,1.0,1.4,0);impact(Q,7.84,1.1,{f0:5000,k:4,d:1.8,s0:120,s1:36,debris:1.4});engine(D,7.85,2.6,1.25,u=>.92+.08*sin(u*6));[8.05,8.35,8.7,9.0,9.35,9.7].forEach((t,i)=>{impact(Q,t,.75,{f0:2600,k:5,d:1.6,s0:90,s1:34,debris:1.5,stone:1,pan:i%2?.6:-.6});debris(D,t+.05,.9,.7,i%2?.6:-.6,0);whoosh(D,t-.1,.35,.6,{f0:300,f1:2200,p0:0,p1:i%2?1:-1});});glass(D,10.08,1.3,1.8,0);impact(Q,10.08,1.1,{f0:5600,k:3.5,d:2,s0:110,s1:34});whoosh(D,10.1,1.0,1.3,{f0:260,f1:3400,peak:.2});
+ // 5 tail
+ engine(D,10.5,2.8,.7,u=>.8+.1*sin(u*9)-.25*min(1,max(0,(u-.5)*4)));scream(Q,10.5,.6,.9,{f:300,pan:.3});impact(Q,11.02,1.15,{f0:3600,k:5,d:1.8,s0:110,s1:34});metal(Q,11.02,1.8,{f:180,d:1.6,k:2.6});for(let i=0;i<12;i++)clink(D,10.95+i*.035,.45,-.4+.07*i);metal(D,11.38,1.1,{f:760,d:1.8,k:2});scream(Q,11.45,.5,1.0,{f:280});impact(Q,11.90,1.2,{f0:6000,k:6,d:1.4,s0:120,s1:40,crack:2400});metal(Q,11.90,2.4,{f:410,d:2.2,k:2});slice(D,12.10,1.2);scream(Q,12.12,1.1,1.3,{f:420});beam(D,12.12,.5,.35,{p:2});explosion(Q,12.62,.8);whoosh(D,12.7,.6,1.0,{f0:200,f1:2400,p0:0,p1:.9});
+ // 6 falling
+ whoosh(D,13.2,2.1,.9,{f0:160,f1:500,peak:.5});heart(D,13.45,.9);heart(D,14.35,1.0);breath(D,13.9,.5,.7,1);for(let i=0;i<26;i++)clink(D,13.95+i*.045+rnd()*.02,.22+.01*i,-.5+.04*i);whoosh(D,14.0,.8,.8,{f0:600,f1:4200,peak:.7,p0:-.6,p1:.6});impact(Q,15.3,1.1,{f0:4200,k:5,d:1.8,s0:100,s1:36});metal(Q,15.3,2.6,{f:330,d:2.6,k:1.6});scream(Q,15.34,1.0,1.2,{f:300,pan:.3});whoosh(D,15.45,.9,1.3,{f0:220,f1:2600,p0:-.7,p1:.7});
+ // 7 backs
+ for(let i=0;i<5;i++)impact(D,16.45+i*.215,.55,{f0:1700,k:14,d:.5,s0:80,s1:50}),metal(D,16.45+i*.215,.5,{f:210+20*i,d:.4,k:8});
+ // the blade dragged through armour: a tearing metal band that climbs with the run
+ for(const p of[-.35,.35]){const a=noise(1.0),c=noise(1.0);svf(a,u=>1500+1600*u+400*sin(u*61+p*9),2.4,'bp');svf(c,u=>4200+1500*sin(u*37),2.0,'bp');mixInto(a,c,.6);env(a,u=>min(1,u*18)*(.6+.4*sin(u*97+p))*min(1,(1-u)*14));D.mono(sat(a,2.6),16.44,.34,p);}beam(D,16.44,.98,.4,{p:1});scream(Q,16.75,.7,.9,{f:330,pan:-.3});
+ slice(D,17.40,1.1);explosion(Q,17.50,.85);whoosh(D,17.52,.72,1.3,{f0:250,f1:2600,peak:.5});slice(D,18.11,1.4);impact(Q,18.15,1.25,{f0:3600,k:5,d:1.6,s0:110,s1:36});metal(Q,18.15,1.8,{f:260,d:1.6,k:2});scream(Q,18.21,.6,1.1,{f:390});whoosh(D,18.90,.6,1.2,{f0:250,f1:3000});explosion(Q,19.06,.6);scream(Q,19.10,.5,1.2,{f:300,pan:.3,dop:1});whoosh(D,19.15,.75,1.7,{f0:120,f1:2800,peak:.55,p0:.2,p1:.9});slice(D,19.54,1.8);impact(Q,19.55,1.1,{f0:5000,k:5,d:1.6,s0:110,s1:38,crack:2400});metal(Q,19.55,2.2,{f:240,d:1.8,k:2.2,pan:-.4});
+ // 8 alpha
+ whoosh(D,20,.9,1.5,{f0:90,f1:900,peak:.95,p0:.8,p1:0});roar(Q,20.35,1.5,1.5,46);impact(Q,20.86,1.4,{f0:3000,k:4,d:2.2,s0:90,s1:26});metal(Q,20.86,2.4,{f:120,d:2.4,k:1.8});servo(D,20.9,.6,.8,60,140);scream(Q,21.2,1.6,.9,{f:150});whoosh(D,21.5,1.8,1.6,{f0:200,f1:2600,peak:.95});
+ // 9 spear
+ for(let i=0;i<18;i++)clink(D,23.62+i*.023,.5,.3-.03*i);ignite(D,24.02,1.0);roar(Q,23.5,1.0,1.3,52);slice(D,24.32,1.8);impact(Q,24.34,1.4,{f0:6000,k:4,d:2,s0:130,s1:32,crack:2400});scream(Q,24.38,.8,1.5,{f:170});explosion(Q,24.62,1.05);whoosh(D,24.95,.7,1.4,{f0:140,f1:1500,peak:.9});
+ {const a=noise(3.2);svf(a,u=>2600*exp(-u*1.3)+160,.8);env(a,u=>min(1,u*40)*exp(-u*1.25));A.mono(sat(a,2.2),25.62,1.0,-.3);const c=noise(3.0);svf(c,u=>3600*exp(-u*1.0)+300,.8);env(c,u=>min(1,u*18)*exp(-u*1.4));A.mono(c,25.68,.9,.4);}impact(Q,25.62,1.5,{f0:1800,k:3,d:3,s0:80,s1:22});for(let i=0;i<40;i++)splash(D,26.0+rnd()*1.3,.3*rnd()+.1,rnd()*2-1);
+ // 10 pier
+ for(const[t,v]of[[26.6,.6],[26.95,.4],[27.4,.6],[27.9,.35],[28.4,.4]])splash(D,t,v,-.2);breath(D,26.75,.55,1.0,1);breath(D,27.35,.6,.8,0);breath(D,28.05,.5,.6,1);impact(D,27.38,.35,{f0:700,k:14,d:.5,s0:70,s1:46});for(let i=0;i<14;i++)splash(A,26.6+i*.25+rnd()*.1,.12,rnd()*2-1);ignite(Q,28.85,.8);ignite(Q,29.0,.7);hum(Q,28.9,1.1,1.0,62);
+ return S; }

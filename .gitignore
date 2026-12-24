@@ -1,0 +1,21 @@
+.DS_Store
+node_modules/
+cache/
+logs/
+*.mp4
+*.bak
+*.tgz
+# renders and other outputs; only the built core and the final soundtrack are kept
+out/*
+!out/core.wasm
+!out/film_final6.wav
+# work: keep scripts, notes and reviews, drop frames and previews
+work/*
+!work/*.mjs
+!work/*.sh
+!work/*.tsv
+!work/review/
+work/review/*
+!work/review/*.md
+# built game
+game/dist/

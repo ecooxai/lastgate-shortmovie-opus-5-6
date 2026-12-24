@@ -1,0 +1,2 @@
+import {makeShots} from '../js/shots.mjs'; const SH=Array.from({length:18},(_,i)=>({home:[.2+i*.06,0,0],u:i/18})); const s=makeShots(SH); const from=+(process.argv[2]||30);
+for(const q of s.filter(x=>x.t0>=from-1e-6)){try{q.init(q);let bad=0;for(let t=q.t0+.01;t<q.t1;t+=.17){const o=q.f(q,t);const j=JSON.stringify([o.cam,o.hero,o.ex,o.lights,o.hunters,o.bike],(k,v)=>typeof v==='number'&&!isFinite(v)?'BADNUM':v);if(j.includes('BADNUM'))bad++;o.vols&&o.vols(t);}console.log(q.name,bad?'BAD '+bad:'ok');}catch(e){console.log(q.name,e.stack.split('\n').slice(0,3).join(' | '));}}

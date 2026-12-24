@@ -1,0 +1,3 @@
+import {robotInst} from '../js/robotrig.mjs'; import {T,RY,mm,org,sub} from '../js/m.mjs';
+const Z4=0;for(const c of [2,68]){const r=robotInst({root:mm(T(17,0,6.2),RY(208)),pel:[0,7.6,0],pelR:[8,0,0],spine:[16,-10,0],head:[14,10,0],armL:{ik:[12.6,9.6,-1.4],pole:[.6,-.2,-1],curl:[c,c,c,c,c*.8],wr:[-40,0,0]},armR:{sh:[-6,0,24],el:30,blade:-12},legL:{p:[2.5,0,1.6],r:[0,14,0]},legR:{p:[-2.5,0,-1.4],r:[0,-14,0]}});
+const p=r.J.palmL.length>3?org(r.J.palmL):r.J.palmL;console.log('curl',c,'palm',p.map(x=>x.toFixed(2)));for(const i of (r.inst||r.I||Object.values(r).find(Array.isArray)))if(/f|th|hand|palm/i.test(i.mesh)&&i.M){const d=sub(org(i.M),p);if(Math.hypot(...d)<3.5)console.log(i.mesh,d.map(x=>x.toFixed(2)).join(' '));}}

@@ -1,0 +1,11 @@
+import R from './ed.mjs'; import fs from 'fs';
+for(const f of ['js/shots3.mjs','js/shots5.mjs','js/shots6.mjs'])R(f,[["dustRing","impact,dustRing"]].map(q=>q).filter(()=>0));
+const imp=f=>{let s=fs.readFileSync(f,'utf8');const n=s.replace(/import \{([^}]*\bdustRing\b[^}]*)\} from '\.\/fx\.mjs'/,"import {$1,impact} from './fx.mjs'");if(n===s)throw f;fs.writeFileSync(f,n);};
+['js/shots3.mjs','js/shots5.mjs','js/shots6.mjs'].forEach(imp);
+R('js/shots3.mjs',[["cape(s,s.H,{wind:t=>t<67.6?[1.4,.2,2]:[1.0,-5,-2.5],seed:2})","cape(s,s.H,{wind:t=>t<67.6?[1.4,.2,2]:[1.0,-5,-2.5],seed:2,low:.16})"],
+["vols:tt=>dustRing({t:67.66,p:[0,DY,1144],R:4,sy:.4,sigma:.4,life:1.6,seed:4,alb:[.62,.56,.48]},tt)","vols:tt=>[...dustRing({t:67.66,p:[0,DY,1144],R:4,sy:.4,sigma:.4,life:1.6,seed:4,alb:[.62,.56,.48]},tt),...impact({t:67.66,p:[0,DY,1144],R:3.2,n:12,h:.8,sigma:.45,life:1.6,seed:5,alb:[.62,.56,.48]},tt)]"]]);
+R('js/shots5.mjs',[["vols:tt=>dustRing({t:HT5,p:[-12,72,Z5-5],R:20,sy:1,sigma:.22,life:2.6,seed:9},tt)","vols:tt=>[...dustRing({t:HT5,p:[-12,72,Z5-5],R:20,sy:1,sigma:.22,life:2.6,seed:9},tt),...impact({t:HT5,p:[-14,75,Z5-2],R:13,n:14,sigma:.55,life:2.4,seed:10},tt)]"]]);
+R('js/shots6.mjs',[["...dustRing({t:TK+.05,p:[8,-2,Z4+146]","...impact({t:TK,p:[6,-1,Z4+148],R:62,n:20,h:.8,sigma:1.6,life:4,seed:64,alb:[.70,.66,.62]},tt),...dustRing({t:TK+.05,p:[8,-2,Z4+146]"],["mul([110,74,46],ss(175.3,175.7,t))","mul([420,280,170],ss(175.2,175.6,t))"]]);
+R('js/shots4.mjs',[["ex:[...set(),...crown(W,R)","ex:[...set().filter(q=>!(q.mesh==='rub6'&&Math.hypot(q.M[3]-cam.p[0],q.M[11]-cam.p[2])<4)),...crown(W,R)"],
+["{type:0,p:add(p,[1.3,1.3,1.5]),r:.25,e:[400,215,95],range:4,nf:1}","{type:0,p:add(p,[1.0,2.3,1.2]),r:.22,e:[1000,540,240],range:4.5,nf:1},{type:0,p:add(p,[.9,1.9,-1.7]),r:.35,e:[52,45,40],range:4,nf:1}"]]);
+let q=fs.readFileSync('js/shots4.mjs','utf8').split('\n');let i=q.findIndex(l=>l.includes("add_('4a_one'")),k=0;for(let j=i;j<i+7&&j<q.length;j++)if(q[j].includes('...set()')){q[j]=q[j].replace('...set()',"...set().filter(q=>!(/^rub/.test(q.mesh)&&Math.hypot(q.M[0],q.M[4],q.M[8])>.45&&q.M[11]<Z4+48&&Math.abs(q.M[3])<16))");k++;}console.log('4a',k);fs.writeFileSync('js/shots4.mjs',q.join('\n'));

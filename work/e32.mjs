@@ -1,0 +1,12 @@
+import R from './ed.mjs'; import fs from 'fs';
+R('js/shots4.mjs',[["return{glob:{puddle:0},cam,hero:s.H(t)","return{glob:{puddle:.10,wet:.9},cam,hero:s.H(t)"],["return{glob:{puddle:0},cam,hero:d.H","return{glob:{puddle:.10,wet:.9},cam,hero:d.H"],["cape(s,t=>s.D(t).H,{wind:t=>[.6,.6,-10],seed:2})","cape(s,t=>s.D(t).H,{wind:t=>[.4,-3.5,-3],seed:2})"],["ss(103.9,104.15,t)),range:4","1),range:4"]]);
+R('js/cloth.mjs',[["cols.push([xp(J.head,[0,.09,.0]),.185]);","if(!this.o.free)cols.push([xp(J.head,[0,.09,.0]),.185]);"],["/* nor lie over the head: above the shoulders it streams behind a line that leans back */for(","if(this.o.free)return;/* nor lie over the head: above the shoulders it streams behind a line that leans back */for("]]);
+R('js/shots2.mjs',[["wind:t=>t<44.5?[-10,11,-5]:[-14,-4,0],seed:2}","wind:t=>t<44.5?[-10,11,-5]:[-14,-4,0],seed:2,free:1}"]]);
+R('js/shots3.mjs',[["cape(s,s.H,{wind:t=>[1.4,.2,2],seed:2});},\n  (s,t)=>{const H=s.H(t),SW=swordInHand(H,-18)","cape(s,s.H,{wind:t=>t<67.6?[1.4,.2,2]:[1.0,-5,-2.5],seed:2});},\n  (s,t)=>{const H=s.H(t),SW=swordInHand(H,-18)"].map(x=>x.replace(',\n  (s',',\n (s').replace(',\n (s',',\n  (s')),
+["[-.95,-.55,.05],f)","[-.95,-.50,-.30],f)"],["[-.85,-.72,.10],f)","[-.88,-.60,-.36],f)"],
+["const SW=fit(swordAt(sub(mid,mul(dS,.8))","{/* at the hit the cross is laid flat to the lens, so both blades read */const W=Math.exp(-(((t-75.385)/.30)**2)),V=norm(sub([0,.05,0],vlerp([-4.4,-2.6,-1.6],[-3.4,-3.4,1.4],(t-74.4)/3)));const a=norm(dS),b=norm(dE);let M=norm(add(a,b));M=norm(sub(M,mul(V,dot(M,V))));let N=norm(cross(V,M));if(dot(N,sub(a,b))<0)N=mul(N,-1);const x=norm(add(mul(M,.80),mul(N,.60))),y=norm(sub(mul(M,.80),mul(N,.60)));for(let q=0;q<3;q++){dS[q]=lerp(a[q],x[q],W);dE[q]=lerp(b[q],y[q],W);}const p=norm(dS),r=norm(dE);for(let q=0;q<3;q++){dS[q]=p[q];dE[q]=r[q];}}const SW=fit(swordAt(sub(mid,mul(dS,.8))"]]);
+R('js/shots.mjs',[["legR:{p:[-2.3,.1,-4.5],r:[80,-8,0]}},'i'],[27.24","legR:{p:[-2.3,.1,-4.5],r:[80,-8,0]}},'l'],[27.24"],["e:[46,40,34],range:30","e:[95,82,68],range:30"],["p:[0,0,6],R:15,sy:.32,sigma:2.4","p:[0,0,6],R:24,sy:.30,sigma:2.8"],["{wh:1,t:fT,dur:.16,n:7000","{wh:1,t:fT,dur:.16,n:12000"]]);
+R('js/head.mjs',[["(xp===3?.0026:.0016)","(xp===3?.0017:.0006)"]]);
+R('js/shots6.mjs',[["t>=174.98?3:0","t>=174.80?3:0"]]);
+R('js/hero.mjs',[["smile:.0046","smile:.0066"]]);
+fs.writeFileSync('js/head.mjs',fs.readFileSync('js/head.mjs','utf8').replaceAll("dep:'v44_'","dep:'v45_'"));

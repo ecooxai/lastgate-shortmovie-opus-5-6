@@ -1,0 +1,13 @@
+// pack the film page: node tools/site.mjs framesDir fps film.mp4
+import fs from 'node:fs';import {execFileSync as x} from 'node:child_process';
+const [,,dir,fps,mp4]=process.argv,S='site/';const ff=a=>x('ffmpeg',['-v','error','-y',...a]);
+fs.mkdirSync(S+'src',{recursive:true});fs.mkdirSync(S+'img',{recursive:true});
+const shots=[[1.9,'The last gunship falls','A burning avenue, a war machine, and one soldier standing in its way.'],[3.6,'What is at stake','The last people run for the shelter behind the soldier.'],[5.95,'The shard blade','Loose shards snap together into a sword.'],[6.6,'The machine','Eighteen metres of scarred steel lights its core.'],[9.3,'Holding the beam','The blade splits the beam in two, and the soldier is pushed back.'],[11.3,'The charge','Straight through four plasma blasts.'],[12.7,'The cleaver','It misses by an arm’s length.'],[13.8,'Up the arm','The machine’s own weapon becomes a ramp.'],[15.0,'The cut','One arm falls.'],[16.8,'Through the bus','The other arm does not miss.'],[19.4,'Still alive','A cracked visor, an open eye.'],[21.7,'The great blade','Shards and wreckage lift out of the street and lock together.'],[24.3,'Into the beam','Straight up the beam and into the core.'],[25.4,'It breaks','Light bursts out through every seam in the armour.'],[27.9,'Dawn','The helmet is off, and the machine is on its knees.'],[29.5,'The last gate','The people see who is standing.']];
+const f=t=>`${dir}/f_${String(Math.round(t*fps)).padStart(5,'0')}.jpg`;const find=t=>{for(const q of[f(t)])if(fs.existsSync(q))return q;throw Error('no frame '+t);};
+shots.forEach(([t],i)=>ff(['-i',find(t),'-vf','scale=800:-2:flags=lanczos','-q:v','3',`${S}img/s${i}.jpg`]));ff(['-i',find(24.3),'-vf','scale=1920:-2:flags=lanczos','-q:v','3',S+'poster.jpg']);
+fs.copyFileSync(mp4,S+'film.mp4');fs.copyFileSync('PRODUCTION_LOG.csv',S+'log.csv');
+const files=['STORY.md','RUBRIC.md','SCORES.md','build.sh',...fs.readdirSync('core').filter(n=>/\.(h|cpp)$/.test(n)).map(n=>'core/'+n),...fs.readdirSync('js').filter(n=>/\.mjs$/.test(n)&&!/^(view|dbg|q\.|test)/.test(n)).map(n=>'js/'+n),...fs.readdirSync('tools').filter(n=>/\.(sh|mjs|py)$/.test(n)&&!/^v\d/.test(n)).map(n=>'tools/'+n)].filter(n=>fs.existsSync(n));
+for(const n of files){const o=S+'src/'+n+'.txt';fs.mkdirSync(o.replace(/\/[^/]*$/,''),{recursive:true});fs.copyFileSync(n,o);}
+const scores=fs.readFileSync('SCORES.md','utf8').split('\n').filter(l=>/^\| v\d/.test(l)).map(l=>l.split('|').map(s=>s.trim())).map(c=>({v:c[1],total:+c[13]}));
+fs.writeFileSync(S+'data.json',JSON.stringify({shots:shots.map(([t,name,text],i)=>({t,name,text,img:`img/s${i}.jpg`})),scores,files},null,1));
+console.log(files.length,'files',scores.length,'scores');

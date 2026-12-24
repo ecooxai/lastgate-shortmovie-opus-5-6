@@ -1,0 +1,1 @@
+import {robotParts} from './robot.mjs'; const t=performance.now(); const P=robotParts(); let n=0; for(const k in P){n+=P[k].idx.length/3;console.log(k,P[k].idx.length/3|0);} console.log('tris',n,'ms',performance.now()-t|0);

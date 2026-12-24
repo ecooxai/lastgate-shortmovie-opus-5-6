@@ -1,0 +1,5 @@
+// dry.mjs from to : builds every scene of a stretch without rendering; reports errors and bad numbers
+const m=await import('../js/shots.mjs');const {at,remap}=await import('../js/edit.mjs');const {robotInst}=await import('../js/robotrig.mjs');const {hunterInst}=await import('../js/hunter.mjs');
+const S=m.makeShots(Array.from({length:18},(_,i)=>({u:i/18,home:[.3+i*.05,.02]})));const [a,b]=process.argv.slice(2).map(Number);const seen={};
+for(let t=a+.02;t<b;t+=.31){const e=at(t),s=S.find(q=>q.name===e.name);try{if(!s.ready){s.init(s);s.ready=1;}const o=s.f(s,remap(e,t));if(o.vols)o.vols(t);const ins=[...(o.robots||[]).flatMap(r=>robotInst(r).list),...(o.hunters||[]).flatMap(h=>hunterInst(h).list)];const bad=JSON.stringify([o.cam,o.lights,o.ex,ins],(k,v)=>typeof v==='number'&&!isFinite(v)?'NAN':v).includes('NAN');if(bad)seen[e.name+' NaN']=t.toFixed(2);}catch(x){seen[e.name+' '+x.message.slice(0,80)+' '+(x.stack.split('\n')[1]||'').trim().slice(-50)]=t.toFixed(2);}}
+console.log(Object.keys(seen).length?seen:'dry run clean',a,b);

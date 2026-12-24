@@ -1,0 +1,3 @@
+import R from './ed.mjs';
+R('js/shots3.mjs',[["s.D=t=>duel(s.CT,t,F36(t),mm(G36(t),T(0,0,0)),{v:3,ph:t*2.4,eb:{},jk:1.6});","s.D=t=>{const d=duel(s.CT,t,F36(t),mm(G36(t),T(0,0,0)),{v:3,ph:t*2.4,eb:{},jk:1.6});const w=ss(73.80,73.98,t);if(w>0){/* thrown back, but the feet find the cable */const H=d.H,f=(L,x,z)=>({...L,p:[lerp(L.p[0],x,w),lerp(L.p[1],.02,w),lerp(L.p[2],z,w)],r:[lerp(L.r?.[0]??0,0,w),L.r?.[1]??0,0]});d.H={...H,pel:[lerp(H.pel[0],-.06,w*.8),lerp(H.pel[1],.74,w*.8),lerp(H.pel[2],-.10,w*.8)],legL:f(H.legL,.04,.34),legR:f(H.legR,-.04,-.44)};}return d;};"]]);
+R('js/shots5.mjs',[["wind:t=>[0,.4+2*ss(127.8,128.05,t),-9-9*ss(127.8,128.05,t)]","wind:t=>[-5*ss(127.8,128.0,t),.4+13*ss(127.75,128.0,t),-9-3*ss(127.8,128.05,t)]"]]);

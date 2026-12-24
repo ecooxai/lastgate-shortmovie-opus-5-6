@@ -1,0 +1,169 @@
+utc,shanghai,event,stage,seconds,note
+2026-12-22 16:09:08,2026-12-23 00:09:08,start,story and shot list,,machine check then story
+2026-12-22 16:12:03,2026-12-23 00:12:03,finish,story and shot list,175,
+2026-12-22 16:12:04,2026-12-23 00:12:04,start,renderer core v1,,
+2026-12-22 16:21:36,2026-12-23 00:21:36,finish,renderer core v1,572,"path tracer in WASM, 16spp 854x358 = 9.5 s"
+2026-12-22 16:21:36,2026-12-23 00:21:36,start,modelling toolkit and robot v1,,
+2026-12-22 16:29:09,2026-12-23 00:29:09,finish,modelling toolkit and robot v1,453,"robot 1.27M triangles, avenue, gate, skyline"
+2026-12-22 16:29:09,2026-12-23 00:29:09,start,hero model v1,,
+2026-12-22 16:39:07,2026-12-23 00:39:07,finish,hero model v1,598,"with rig, cape cloth, blade shards"
+2026-12-22 16:39:07,2026-12-23 00:39:07,start,rendering preview v01,,640x268 10fps 2spp
+2026-12-22 16:43:16,2026-12-23 00:43:16,start,score and sound v1,,
+2026-12-22 16:44:53,2026-12-23 00:44:53,finish,score and sound v1,97,about -13.5 LUFS; mix render 68 s
+2026-12-22 16:49:04,2026-12-23 00:49:04,finish,rendering preview v01,597,"stopped at 170/300 frames, superseded by v02 with new robot"
+2026-12-22 16:49:09,2026-12-23 00:49:09,start,rendering preview v02,,"640x268 10fps 2spp, beat-aligned edit"
+2026-12-22 17:08:10,2026-12-23 01:08:10,finish,rendering preview v02,1141,300 frames; includes two restarts for the beam fix
+2026-12-22 17:08:10,2026-12-23 01:08:10,start,encoding preview v02,,
+2026-12-22 17:08:23,2026-12-23 01:08:23,finish,encoding preview v02,13,
+2026-12-22 17:09:00,2026-12-23 01:09:00,start,key frame pass v03,,start time from the chat; row added at the end of the pass
+2026-12-22 17:32:01,2026-12-23 01:32:01,finish,key frame pass v03,1381,"fast key-frame renderer; blade strike, final blast and dawn restaged"
+2026-12-22 17:32:01,2026-12-23 01:32:01,start,key frame pass v04,,
+2026-12-22 17:51:07,2026-12-23 01:51:07,finish,key frame pass v04,1146,"16:9 framing, motion/focus aware clean-up, soft beams, neon signs, glass towers, new blade"
+2026-12-22 17:51:07,2026-12-23 01:51:07,start,key frame pass v05,,
+2026-12-22 18:02:41,2026-12-23 02:02:41,start,motion check v05,,
+2026-12-22 18:18:14,2026-12-23 02:18:14,finish,key frame pass v05,1627,"full human face, open helmet, dawn ending closer, leap restaged, distant battle, second sound mix"
+2026-12-22 18:24:14,2026-12-23 02:24:14,finish,motion check v05,1293,300 frames 640x360 10fps spp4
+2026-12-22 18:24:48,2026-12-23 02:24:48,start,key frame pass v06,,
+2026-12-22 18:37:04,2026-12-23 02:37:04,finish,key frame pass v06,736,"face light, finer armour, distant battle, first 1920x1080 stills at 35 to 50 s a frame"
+2026-12-22 18:37:04,2026-12-23 02:37:04,start,key frame pass v07,,
+2026-12-22 18:40:51,2026-12-23 02:40:51,start,motion check 24fps action,,
+2026-12-22 19:01:56,2026-12-23 03:01:56,finish,motion check 24fps action,1265,"230 frames 640x360 24fps, temporal clean-up on"
+2026-12-22 19:02:18,2026-12-23 03:02:18,finish,key frame pass v07,1514,"ragged dust, face insert in the beam, siren and distant battle, 24 fps check; part 2 enemy and bike sculpted"
+2026-12-22 19:02:18,2026-12-23 03:02:18,start,key frame pass v08,,
+2026-12-22 19:30:07,2026-12-23 03:30:07,finish,key frame pass v08,1669,"blocked-light learning, face and head resculpted, hair, crash restaged, helmet-off ending"
+2026-12-22 19:30:07,2026-12-23 03:30:07,start,music rewrite v09,,
+2026-12-22 19:47:48,2026-12-23 03:47:48,finish,music rewrite v09,1061,"instrument bodies, player variation, scoring stage reflections"
+2026-12-22 19:47:48,2026-12-23 03:47:48,start,v09 480p 10fps preview render,,
+2026-12-22 19:52:24,2026-12-23 03:52:24,finish,v09 480p 10fps preview render,276,stopped at 50 frames to include new armour
+2026-12-22 19:52:24,2026-12-23 03:52:24,start,armour v2,,
+2026-12-22 19:54:42,2026-12-23 03:54:42,finish,armour v2,138,"panelled chest, facetted shoulders, finer meshes"
+2026-12-22 19:54:42,2026-12-23 03:54:42,start,v09 480p 10fps preview render,,
+2026-12-22 20:19:48,2026-12-23 04:19:48,finish,v09 480p 10fps preview render,1506,"300 frames, new two-shot ending, fifth sound mix"
+2026-12-22 20:19:48,2026-12-23 04:19:48,start,key frame pass v10,,
+2026-12-22 20:40:58,2026-12-23 04:40:58,start,render sound mix 6,,added later from file times
+2026-12-22 20:41:00,2026-12-23 04:41:00,finish,key frame pass v10,1272,"faces, hair, eye crop, gate crowd, climb restaged, glow edges anti-aliased"
+2026-12-22 20:41:00,2026-12-23 04:41:00,start,key frame pass v11,,
+2026-12-22 20:42:28,2026-12-23 04:42:28,finish,render sound mix 6,90,"music, effects and mix (added later from file times)"
+2026-12-22 20:49:01,2026-12-23 04:49:01,start,render sound mix 7,,added later from file times
+2026-12-22 20:50:38,2026-12-23 04:50:38,finish,render sound mix 7,97,"music, effects and mix (added later from file times)"
+2026-12-22 20:51:08,2026-12-23 04:51:08,finish,key frame pass v11,608,"robot panels, sparks, layered explosion, charge under fire"
+2026-12-22 20:51:08,2026-12-23 04:51:08,start,whole film key frame review v11,,
+2026-12-22 21:01:29,2026-12-23 05:01:29,finish,whole film key frame review v11,621,43 stills
+2026-12-22 21:01:29,2026-12-23 05:01:29,start,face resculpt and energy beams,,
+2026-12-22 21:06:31,2026-12-23 05:06:31,finish,face resculpt and energy beams,302,"v11 key frames, 82"
+2026-12-22 21:06:31,2026-12-23 05:06:31,start,street detail and v12 preview,,
+2026-12-22 21:07:32,2026-12-23 05:07:32,start,render sound mix 8,,added later from file times
+2026-12-22 21:09:05,2026-12-23 05:09:05,finish,render sound mix 8,93,"music, effects and mix (added later from file times)"
+2026-12-22 21:15:56,2026-12-23 05:15:56,start,render v12 preview 640x360 10fps,,
+2026-12-22 21:24:36,2026-12-23 05:24:36,start,render part 3 sound draft,,added later from file times
+2026-12-22 21:26:03,2026-12-23 05:26:03,start,render sound mix 9,,added later from file times
+2026-12-22 21:26:03,2026-12-23 05:26:03,finish,render part 3 sound draft,87,not yet used (added later from file times)
+2026-12-22 21:27:46,2026-12-23 05:27:46,finish,render sound mix 9,103,"music, effects and mix (added later from file times)"
+2026-12-22 21:43:30,2026-12-23 05:43:30,finish,render v12 preview 640x360 10fps,1654,"300 frames, render time 1644 s (added later from file times)"
+2026-12-22 21:43:30,2026-12-23 05:43:30,finish,street detail and v12 preview,2219,gunship opening; bridge duel staged in code meanwhile (added later from file times)
+2026-12-22 21:52:11,2026-12-23 05:52:11,start,render revised shots for v13 preview,,
+2026-12-22 22:03:22,2026-12-23 06:03:22,start,encode v13 preview 854x480,,added later from file times
+2026-12-22 22:03:39,2026-12-23 06:03:39,finish,encode v13 preview 854x480,16,"H.264 and AAC, 30.000 s (added later from file times)"
+2026-12-22 22:03:44,2026-12-23 06:03:44,finish,render revised shots for v13 preview,693,"v13_preview.mp4 854x480 10fps, score 85"
+2026-12-22 22:03:44,2026-12-23 06:03:44,start,full size still inspection,,
+2026-12-22 22:16:47,2026-12-23 06:16:47,finish,full size still inspection,783,"six 1920x1080 stills; crowd, portrait, title and sword glow fixed"
+2026-12-22 22:16:47,2026-12-23 06:16:47,start,render changed shots for v14 preview,,""
+2026-12-22 22:17:15,2026-12-23 06:17:15,start,sound mix 10: loudness shape, breath before hits,,""
+2026-12-22 22:21:10,2026-12-23 06:21:10,finish,sound mix 10: loudness shape, breath before hits,235,"-16.1 LUFS, LRA 7.9, blast 5 dB above fight"
+2026-12-22 22:25:52,2026-12-23 06:25:52,finish,render changed shots for v14 preview,545,"done 99 frames 534s"
+2026-12-22 22:25:52,2026-12-23 06:25:52,start,encode v14 preview 854x480,,""
+2026-12-22 22:26:07,2026-12-23 06:26:07,finish,encode v14 preview 854x480,15,"h264,854,480,30.000000 aac,30.000000 "
+2026-12-22 22:26:58,2026-12-23 06:26:58,start,v15: profile face, climb, robot close-ups,,""
+2026-12-22 22:44:22,2026-12-23 06:44:22,start,render v15 finale frames,,""
+2026-12-22 22:48:11,2026-12-23 06:48:11,finish,render v15 finale frames,229,"39 frames, 214 s"
+2026-12-22 22:48:11,2026-12-23 06:48:11,start,encode v15 preview 854x480,,""
+2026-12-22 22:48:28,2026-12-23 06:48:28,finish,encode v15 preview 854x480,17,"h264,854,480,30.000000 aac,30.000000 "
+2026-12-22 22:48:35,2026-12-23 06:48:35,finish,v15: profile face, climb, robot close-ups,1297,"climb leap, beam light, molten seams, rupture restaged"
+2026-12-22 22:48:43,2026-12-23 06:48:43,start,v16: the soldier's skin, eyes and movement,,""
+2026-12-22 23:02:11,2026-12-23 07:02:11,finish,v16: the soldier's skin, eyes and movement,808,"skin light diffusion, pores, blood, finer brows and lashes; 55 frames 418 s"
+2026-12-22 23:02:11,2026-12-23 07:02:11,start,final render test: 1920 native against 1440 enlarged,,""
+2026-12-22 23:04:43,2026-12-23 07:04:43,finish,final render test: 1920 native against 1440 enlarged,152,"native 25 s/frame, 1440 15 s/frame; native is crisper, chosen"
+2026-12-22 23:04:50,2026-12-23 07:04:50,start,v17: robot introduction relit, opening shots,,""
+2026-12-22 23:10:19,2026-12-23 07:10:19,start,render v17 robot shots,,""
+2026-12-22 23:30:40,2026-12-23 07:30:40,finish,render v17 robot shots,1221,"done 236 frames 1210s"
+2026-12-22 23:36:42,2026-12-23 07:36:42,finish,v17: robot introduction relit, opening shots,1912,"dark steel robot, face resculpted, lid rim, bad-pixel guard"
+2026-12-22 23:36:42,2026-12-23 07:36:42,start,render v18 faces, cleaver shot, repaired frame,,""
+2026-12-22 23:46:25,2026-12-23 07:46:26,finish,render v18 faces, cleaver shot, repaired frame,583,"done 1 frames 8s"
+2026-12-22 23:48:58,2026-12-23 07:48:58,start,render v18 colour match, sword raise, finale,,""
+2026-12-22 23:55:30,2026-12-23 07:55:30,finish,render v18 colour match, sword raise, finale,392,"done 78 frames 382s"
+2026-12-22 23:56:08,2026-12-23 07:56:08,start,v19: weight of the fight movement,,""
+2026-12-23 00:07:03,2026-12-23 08:07:03,start,render v19 cleaver, climb, swat, portrait,,""
+2026-12-23 00:13:21,2026-12-23 08:13:21,finish,render v19 cleaver, climb, swat, portrait,378,"done 45 frames 367s"
+2026-12-23 00:14:52,2026-12-23 08:14:52,finish,v19: weight of the fight movement,1124,"recoil, contact hold, climb relit, portrait restaged"
+2026-12-23 00:14:52,2026-12-23 08:14:52,start,v20: belongings on the street,,""
+2026-12-23 00:17:05,2026-12-23 08:17:05,start,render v20 street belongings,,""
+2026-12-23 00:18:34,2026-12-23 08:18:34,finish,render v20 street belongings,89,"stopped at frame 10 to add body inertia"
+2026-12-23 00:19:54,2026-12-23 08:19:54,start,soldier body inertia (js/lag.mjs),,""
+2026-12-23 00:19:54,2026-12-23 08:19:54,start,render v20 street belongings,,""
+2026-12-23 00:19:54,2026-12-23 08:19:54,finish,soldier body inertia (js/lag.mjs),0,"in 8 shots"
+2026-12-23 00:29:01,2026-12-23 08:29:01,start,crowd rebuilt: hands, ears, hair, cloth,,""
+2026-12-23 00:22:00,2026-12-23 08:22:00,finish,render v20 street belongings,126,"stopped to add wind-blown paper and a better crowd. time estimated, entered later"
+2026-12-23 00:29:01,2026-12-23 08:29:01,start,render v20 street belongings,,""
+2026-12-23 00:29:01,2026-12-23 08:29:01,finish,crowd rebuilt: hands, ears, hair, cloth,0,"66 figures sculpted in 36 s on 4 cores"
+2026-12-23 00:49:33,2026-12-23 08:49:33,finish,render v20 street belongings,1232,"done 261 frames 1221s"
+2026-12-23 00:50:12,2026-12-23 08:50:12,finish,v20: belongings on the street,2120,"crowd, paper, body inertia, mix 14"
+2026-12-23 00:50:12,2026-12-23 08:50:12,start,v21: sharper run, closer luggage, darker portrait,,""
+2026-12-23 00:57:21,2026-12-23 08:57:21,start,render v21 sharper action,,""
+2026-12-23 01:14:58,2026-12-23 09:14:58,finish,render v21 sharper action,1057,"done 188 frames 1045s"
+2026-12-23 01:15:27,2026-12-23 09:15:27,finish,v21: sharper run, closer luggage, darker portrait,1515,"85"
+2026-12-23 01:15:27,2026-12-23 09:15:27,start,v22: wet rubble, face in the helmet,,""
+2026-12-23 01:19:46,2026-12-23 09:19:46,start,render v22 wet rubble,,""
+2026-12-23 01:31:25,2026-12-23 09:31:25,finish,render v22 wet rubble,699,"stopped at frame 115 of 223 to add the tinted visor"
+2026-12-23 01:32:23,2026-12-23 09:32:23,start,render v22 wet rubble,,""
+2026-12-23 01:46:35,2026-12-23 09:46:35,finish,render v22 wet rubble,852,"done 173 frames 840s"
+2026-12-23 01:47:12,2026-12-23 09:47:12,finish,v22: wet rubble, face in the helmet,1905,"86"
+2026-12-23 01:47:12,2026-12-23 09:47:12,start,v23: cape, native size check, sound,,""
+2026-12-23 01:51:25,2026-12-23 09:51:25,start,render v23 cape and trail,,""
+2026-12-23 01:52:03,2026-12-23 09:52:03,finish,render v23 cape and trail,38,"computer restarted, begun again"
+2026-12-23 01:52:04,2026-12-23 09:52:04,start,render v23 cape and trail,,""
+2026-12-23 01:56:31,2026-12-23 09:56:31,finish,render v23 cape and trail,267,"done 57 frames 244s"
+2026-12-23 01:57:02,2026-12-23 09:57:02,finish,v23: cape, native size check, sound,590,"87"
+2026-12-23 01:58:23,2026-12-23 09:58:23,start,full-size exam of every shot,,""
+2026-12-23 02:14:25,2026-12-23 10:14:25,finish,full-size exam of every shot,962,"26 pictures: boxed smoke, white explosions, visor missing in the beam close-up"
+2026-12-23 02:17:21,2026-12-23 10:17:21,start,render v24 true smoke, all shots,,""
+2026-12-23 02:37:08,2026-12-23 10:37:08,finish,render v24 true smoke, all shots,1187,"done 300 frames 1175s"
+2026-12-23 02:37:21,2026-12-23 10:37:21,start,patch v24: 05c,09,,""
+2026-12-23 02:39:14,2026-12-23 10:39:14,finish,patch v24: 05c,09,113,"done 27 frames 103s"
+2026-12-23 02:40:03,2026-12-23 10:40:03,start,final rehearsal: 10 frames at 1920x1080, 24 fps,,""
+2026-12-23 02:49:19,2026-12-23 10:49:19,finish,final rehearsal: 10 frames at 1920x1080, 24 fps,556,"works after a memory fix, 40 s a frame"
+2026-12-23 03:00:16,2026-12-23 11:00:16,start,edge fix: check eight full-size frames,,""
+2026-12-23 03:03:50,2026-12-23 11:03:50,finish,edge fix: check eight full-size frames,214,"clean edges in all eight"
+2026-12-23 03:05:24,2026-12-23 11:05:24,start,FINAL render part 1, 1920x1080, 24 fps, 720 frames,,""
+2026-12-23 05:23:55,2026-12-23 13:23:55,start,Part 2: key frames and improvement,,"user chose to start part 2"
+2026-12-23 05:41:05,2026-12-23 13:41:05,start,Part 2 preview 1 render, 640x360 10 fps,,"300 frames"
+2026-12-23 05:58:41,2026-12-23 13:58:41,finish,Part 2 preview 1 render, 640x360 10 fps,1056,"300 frames"
+2026-12-23 06:04:40,2026-12-23 14:04:40,start,Part 2 preview 2 render, 640x360 10 fps,,"300 frames"
+2026-12-23 06:16:48,2026-12-23 14:16:48,finish,Part 2 preview 2 render, 640x360 10 fps,728,"300 frames"
+2026-12-23 06:28:31,2026-12-23 14:28:31,start,Part 2 preview 3 render, 640x360 10 fps,,"300 frames"
+2026-12-23 06:40:25,2026-12-23 14:40:25,finish,Part 2 preview 3 render, 640x360 10 fps,714,"300 frames"
+2026-12-23 06:43:17,2026-12-23 14:43:17,finish,FINAL render part 1, 1920x1080, 24 fps, 720 frames,13073,"stopped at the user's new plan: all six parts to 80 first, then 1080p 30 fps"
+2026-12-23 06:53:48,2026-12-23 14:53:48,start,Part 2 preview 5, aerial half re-rendered, 640x360 10 fps,,"200 frames"
+2026-12-23 07:05:32,2026-12-23 15:05:32,finish,Part 2 preview 5, aerial half re-rendered, 640x360 10 fps,704,"244 frames, encoded with mix 6"
+2026-12-23 07:05:32,2026-12-23 15:05:32,finish,Part 2: key frames and improvement,6097,"80/100"
+2026-12-23 07:05:32,2026-12-23 15:05:32,start,Part 3: key frames and improvement,,"wet deck, wrecks, new grade"
+2026-12-23 07:14:06,2026-12-23 15:14:06,start,Part 3 preview 1, 640x360 10 fps,,"300 frames"
+2026-12-23 07:27:51,2026-12-23 15:27:51,finish,Part 3 preview 1, 640x360 10 fps,825,"300 frames, encoded with mix 2"
+2026-12-23 07:36:33,2026-12-23 15:36:33,start,Part 3 preview 2, 640x360 10 fps,,"300 frames"
+2026-12-23 07:49:03,2026-12-23 15:49:03,finish,Part 3 preview 2, 640x360 10 fps,750,"300 frames"
+2026-12-23 07:49:03,2026-12-23 15:49:03,start,Part 4 preview 1, 640x360 10 fps,,"300 frames"
+2026-12-23 07:54:59,2026-12-23 15:54:59,finish,Part 3: key frames and improvement,2967,"80/100"
+2026-12-23 07:55:00,2026-12-23 15:55:00,start,Part 4: key frames and improvement,,"blue dusk"
+2026-12-23 08:12:04,2026-12-23 16:12:04,finish,Part 4 preview 1, 640x360 10 fps,1381,"300 frames plus 114 replaced"
+2026-12-23 08:17:20,2026-12-23 16:17:20,start,Part 5 preview 1, 640x360 10 fps,,"300 frames"
+2026-12-23 08:17:59,2026-12-23 16:17:59,finish,Part 4: key frames and improvement,1379,"81/100"
+2026-12-23 08:17:59,2026-12-23 16:17:59,start,Part 5: key frames and improvement,,"night outside, amber inside"
+2026-12-23 08:42:01,2026-12-23 16:42:01,finish,Part 5 preview 1, 640x360 10 fps,1481,"300 frames plus 174 replaced"
+2026-12-23 08:42:01,2026-12-23 16:42:01,start,Part 6 preview 1, 640x360 10 fps,,"300 frames"
+2026-12-23 08:50:21,2026-12-23 16:50:21,finish,Part 5: key frames and improvement,1942,"80/100"
+2026-12-23 08:50:21,2026-12-23 16:50:21,start,Part 6: key frames and improvement,,"dawn"
+2026-12-23 09:21:44,2026-12-23 17:21:44,finish,Part 6 preview 1, 640x360 10 fps,2383,"300 frames plus 246 replaced"
+2026-12-23 09:24:13,2026-12-23 17:24:13,finish,Part 6: key frames and improvement,2032,"81/100"
+2026-12-23 09:24:13,2026-12-23 17:24:13,start,Final render: timing tests,,"1920x1080"
+2026-12-23 09:52:21,2026-12-23 17:52:21,finish,Final render: timing tests,1688,"13-16 s a frame, about a day; render on hold after the user's new wishes"
+2026-12-23 09:52:21,2026-12-23 17:52:21,start,Opening image,,"3 candidates"
+2026-12-23 09:59:05,2026-12-23 17:59:05,start,Final render 1920x1080 30 fps,,"5490 frames with the opening"

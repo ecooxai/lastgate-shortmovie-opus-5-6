@@ -1,0 +1,15 @@
+// shared orchestra helpers for parts 4 to 6. the soldier's theme is D A Bb A; the machines answer with it upside down, D G F# G
+import * as Y from './synth.mjs'; const {Bus,strings,spic,brass,solo,choir,piano,drum,taiko,snare,metal,cymbal,sub,braam,riser,pulse}=Y;
+export const cresc=u=>.15+.85*u*u,swell=u=>.35+.65*Math.sin(Math.min(1,u*1.02)*Math.PI*.5),fall=u=>1-.6*u;
+export const CH={Dm:[38,50,57,62,65],Bb:[34,46,58,62,65],F:[41,53,57,60,65],C:[36,48,55,60,64],Gm:[31,43,58,62,67],A:[33,45,57,61,64],Eb:[39,51,58,63,67],Fm:[41,53,60,65,68],G:[43,55,59,62,67],D:[38,50,57,62,66],Gb:[42,54,58,61,66],Ebm:[39,51,58,63,66],Em:[40,52,59,64,67],Bm:[35,47,59,62,66],Cm:[36,48,60,63,67],Ab:[32,44,60,63,68],E:[40,52,59,64,68],Asus:[33,45,57,62,64]};
+export function kit(len,seed){ const S={str:new Bus(len),br:new Bus(len),ch:new Bus(len),pr:new Bus(len),lo:new Bus(len),so:new Bus(len),hy:new Bus(len)}; Y.reseed(seed); const K={S,...Y};
+ K.mel=(f,b,t,seq,bt)=>{for(const[m,n,...r]of seq){if(m)f(b,t,n*bt*.97,m,...r);t+=n*bt;}};
+ K.hn=(b,t,d,m,v)=>{brass(b,t,d,m,v,{n:7,bright:.72});brass(b,t,d,m-12,v*.7,{n:4});}; K.lowbr=(b,t,d,m,v)=>{brass(b,t,d,m,v,{n:5,bright:.8,scoop:.04});brass(b,t,d,m-12,v*.8,{n:4});};
+ K.top=(b,t,d,m,v)=>{K.hn(b,t,d,m,v);strings(S.str,t,d,m+12,v*.55,{bright:.9,at:.05});choir(S.ch,t,d,m+12,v*.45,'ah',{at:.05,rel:.2});};
+ K.pad=(t,d,c,v,o={})=>{const n=CH[c];strings(S.lo,t,d,n[0],v*.9,{bright:.6,at:o.at||.05,shape:o.shape});strings(S.lo,t,d,n[1],v*.7,{bright:.6,at:o.at||.06,shape:o.shape});for(const m of n.slice(2)){strings(S.str,t,d,m,v*.5,{bright:.6,at:o.at||.07,shape:o.shape});strings(S.str,t,d,m+12,v*.4,{bright:.7,at:o.at||.08,shape:o.shape});}if(o.br)for(const m of n.slice(0,3))brass(S.br,t,d*.95,m,v*.6*o.br,{n:4});if(o.ch)for(const m of n.slice(2))choir(S.ch,t,d,m+(o.chu||0),v*.6*o.ch,o.vow||'ah',{at:o.at||.10,rel:.35,shape:o.shape});};
+ K.roll=(t,d,v)=>{const n=Math.round(d/.042);for(let i=0;i<n;i++)snare(S.pr,t+i*d/n,v*(.2+.8*(i/n)**1.6),.15*(Y.rnd()*2-1));};
+ K.hit=(t,c,v,big)=>{const n=CH[c];for(const m of n.slice(0,4))brass(S.br,t,big?.36:.17,m,v*.8,{n:4});taiko(S.pr,t,v*(big?1.35:1),big?8:5,{f:big?46:56});metal(S.pr,t,v*.45,{f:big?523:700+90*(t*7%3|0),d:1.6,k:2.8,pan:(t*13%2)-1});if(big){sub(S.lo,t,1.1,v,88,30);cymbal(S.pr,t,1.8,v*.9);}};
+ // the engine room: s = one sixteenth
+ K.groove=(t,n,c,v,s,o={})=>{const q=CH[c];const up=o.pat||[0,2,3,4,3,2,3,4],D=o.dr||[1,0,0,.55,0,.5,.9,0,1,0,.6,0,.85,.4,.7,.5];for(let k=0;k<n;k++){const u=t+k*s,a=D[k%D.length];const m=q[Math.min(4,Math.max(1,up[k%up.length]))]+(o.up||0);spic(S.str,u,m,v*(.55+.4*(k%4===0)),{pan:-.4});if(k%2)spic(S.str,u,m+12,v*.5,{pan:.45});spic(S.str,u,q[1],v*(.4+.4*a),{pan:0});pulse(S.hy,u,s*.68,q[0]-12+(k%8===6?12:0),v*(k%4===0?1:.55),{hi:1400+1500*v+30*k,k:17});if(a)taiko(S.pr,u,v*a*(k%8===0?1.05:.75),k%8===0?6:3,{f:k%8===0?54:70});if(k%8===4)snare(S.pr,u,v*.8,.1);}};
+ K.deep=(t,v,d=1.8)=>{taiko(S.pr,t,v*1.4,10,{f:42});sub(S.lo,t,d,v*1.2,92,24);cymbal(S.pr,t,2.4,v);};
+ return K; }

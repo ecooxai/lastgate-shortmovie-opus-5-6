@@ -1,0 +1,1 @@
+{"name":"the-last-gate","version":"1.0.0","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"build":"./build.sh","setup":"./render.sh setup","render":"./render.sh all","join":"./join.sh"}}

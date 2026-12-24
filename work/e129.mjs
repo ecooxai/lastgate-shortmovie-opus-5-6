@@ -1,0 +1,4 @@
+import R from './ed.mjs';
+R('js/robot.mjs',[[" P.petal=mesh("," P.plate=mesh((x,y,z)=>{const zb=z-.16*x*x+.10*max(0,y-.55)**2*3;let d=cbox(x,y-.46,zb,.46,.48,.045,.03);d=cmax(d,x*.8+y*.6-.82,.03);d=max(d,-(hypot(x+.46,y-.10)-.13));d=min(d,cbox(x+.10,y-.45,zb-.05,.05,.36,.035,.012));d=min(d,cbox(x-.22,y-.40,zb-.05,.05,.28,.035,.012));d=detail(d,x,y,z,.45,.5,.07,.42,.02,5,.012);return d;},[-.6,-.12,-.22],[.6,1.05,.34],.014,{key:'r_plate',mat:(x,y,z)=>{const q=((x+y)*2.6%1+1)%1;return y>.66&&y<.86?(q<.5?R.ACC:R.DRK):x>.36?R.ACC:z<-.03?R.FRM:R.ARM;}});\n P.petal=mesh("]]);
+R('js/shots4.mjs',[["mesh:'r_petal',mat:'robot'","mesh:'r_plate',mat:'robot'",2],["globalThis.TLAND=Td+Tl;",""],
+["let PP=s.p0;if(t>=TH)","ex.push({mesh:'r_plate',mat:'robot',M:mul3(T(-2.9,.22,Z4-10.2),RY(155+60*1.3),RX(-88),RZ(18+70*1.3),S(2.5,2.9,2.2)),seed:31,cus:[0,.5,0,0]});let PP=s.p0;if(t>=TH)"]]);

@@ -1,0 +1,4 @@
+// node --import ./gpu/timing.mjs js/film.mjs ... gpu=1 : where the wall time of a frame goes
+import {GpuEngine,metal} from './engine_gpu.mjs'; const T={},P=GpuEngine.prototype; const add=(k,t)=>T[k]=(T[k]||0)+performance.now()-t; let n=0,first=0,skip=6;
+for(const k of ['setInsts','setSky','setVols','setParts','buildPending','materials','setLights','render','denoise','grade','sync','addMesh','args']){const f=P[k]||Object.getPrototypeOf(P)[k];P[k]=function(...a){const t=performance.now();const r=f.apply(this,a);add(k,t);if(k==='grade'){if(++n===skip){for(const q in T)delete T[q];this.gpuMs=0;first=performance.now();}T._end=performance.now()-first;T._gpu=this.gpuMs;}return r;};}
+process.on('exit',()=>{const m=n-skip;console.log('per frame ms:',Object.entries(T).map(([k,v])=>k+' '+(v/m).toFixed(1)).join('  '));});

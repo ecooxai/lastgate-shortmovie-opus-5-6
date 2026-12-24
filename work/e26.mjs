@@ -1,0 +1,4 @@
+import R from './ed.mjs';
+R('js/cloth.mjs',[["for(const L of['L','R']){const a=xp(J.pelvis","cols.push([xp(J.head,[0,.09,.0]),.185]);for(const L of['L','R']){const a=xp(J.pelvis"],
+["P[3*k+2]-=Cm[10]*q;}}};back();","P[3*k+2]-=Cm[10]*q;}}/* nor lie over the head: above the shoulders it streams behind a line that leans back */for(let k=NX;k<n;k++){const a=P[3*k]-Cm[3],b=P[3*k+1]-Cm[7],c=P[3*k+2]-Cm[11];const y=Cm[1]*a+Cm[5]*b+Cm[9]*c-.27;if(y<=0)continue;const z=Cm[2]*a+Cm[6]*b+Cm[10]*c;const q=(z+.11+.8*y)/1.64;if(q>0){const qy=.8*q;P[3*k]-=Cm[2]*q+Cm[1]*qy;P[3*k+1]-=Cm[6]*q+Cm[5]*qy;P[3*k+2]-=Cm[10]*q+Cm[9]*qy;}}};back();"]]);
+R('js/shots2.mjs',[["cape(s,s.H,{wind:t=>[17,2.5,-5],seed:2});},\n  (s,t)=>{const f=s.F(t),M=M25(t)","cape(s,s.H,{wind:t=>[7,-3,13],seed:2});},\n  (s,t)=>{const f=s.F(t),M=M25(t)"]]);

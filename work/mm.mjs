@@ -1,0 +1,2 @@
+const m=await import('../js/shots.mjs');const {at,remap}=await import('../js/edit.mjs');const S=m.makeShots(Array.from({length:18},(_,i)=>({u:i/18,home:[.3+i*.05,.02]})));
+const seen={};for(let t=0;t<180;t+=.25){const e=at(t),s=S.find(q=>q.name===e.name);if(!s._i){s._i=1;s.init(s);}const o=s.f(s,remap(e,t));(o.ex||[]).forEach((q,i)=>{if(!q||(q.mesh===undefined&&!q.beam)){const k=s.name+' '+(q?Object.keys(q).join():q);if(!seen[k]){seen[k]=1;console.log(t,k,i,q&&JSON.stringify(q).slice(0,200),o.ex[i-1]?.mesh);}}});}

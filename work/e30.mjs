@@ -1,0 +1,5 @@
+import R from './ed.mjs'; import fs from 'fs';
+R('js/head.mjs',[["  if(xp===3)d=smin(d,ell(ax-.0345","  { // the fold from the wing of the nose to the corner of the mouth: found on the surface, then pressed in\n   const v=cl((-.034-q[1])/.034,0,1);if(q[1]<-.024&&q[1]>-.082&&q[2]>.03){const fx=.0185+.0135*v+(xp===3?.0035:0)*v,e=(ax-fx)/.0042;d+=(xp===3?.0026:.0016)*Math.exp(-e*e)*Math.sin(Math.PI*cl((-.024-q[1])/.058,0,1));}\n   const u=(q[1]+.0800)/.0045;if(ax<.022&&q[2]>.03)d+=.0016*Math.exp(-u*u)*(1-(ax/.022)**2);} // and the crease under the lower lip\n  if(xp===3)d=smin(d,ell(ax-.0345"],["{const q=ell","{const q=ell"]].slice(0,1));
+let s=fs.readFileSync('js/head.mjs','utf8').replaceAll("dep:'v43_'","dep:'v44_'");fs.writeFileSync('js/head.mjs',s);
+R('js/film_core.mjs',[["o.stub??.34","o.stub??.52"]]);
+R('js/shots6.mjs',[["{type:0,p:add(hd,[-.8,.45,-.75]),r:.25,e:[13,14,17.5],range:3,nf:1}","{type:0,p:add(hd,[-.8,.45,-.75]),r:.25,e:[13,14,17.5],range:3,nf:1},{type:0,p:add(hd,[-.10,-.22,-.8]),r:.30,e:[4.6,4.2,3.9],range:2,nf:1}"]]);

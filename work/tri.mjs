@@ -1,0 +1,1 @@
+import {towerHi,blockHi} from '../js/towers.mjs';const n=m=>(m.I||m.idx||m.tri||m.F||[]).length/3;let a=0,b=0;const k=Object.keys(towerHi(4));console.log(k);for(let i=0;i<6;i++){const m=towerHi(i*13+4);a+=n(m);}for(let i=0;i<5;i++){const m=blockHi(i*31+9);b+=n(m);}console.log('towers',a,'blocks',b);

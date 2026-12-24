@@ -1,0 +1,12 @@
+import R from './ed.mjs';
+R('js/shots3.mjs',[["const a=Math.exp(-(((u+.13)/.10)**2))*B*1.35;","const a=Math.exp(-(((u+.14)/.115)**2))*B*1.6;"],
+["P.pel[1]-.05*l-.10*r,P.pel[2]+.13*l-.20*r]","P.pel[1]-.07*l-.15*r,P.pel[2]-.06*l-.26*r]"],["[P.pelR[0]+7*l-9*r,P.pelR[1]+8*tw*s,","[P.pelR[0]+6*l+8*r,P.pelR[1]+16*tw*s-10*l*s,"],["[P.spine[0]+12*l-15*r,P.spine[1]+9*tw*s,P.spine[2]+5*tw*s]","[P.spine[0]+8*l-34*r,P.spine[1]+20*tw*s-16*l*s,P.spine[2]+10*tw*s]"],["-6*l+9*r-17*(q-r)","-6*l+16*r-26*(q-r)"],["P.legR.p[2]-.24*r]","P.legR.p[2]-.44*r]"],["Math.max(0,r)*Math.exp(-r*1.4)","1.6*Math.max(0,r)*Math.exp(-r*1.4)"]]);
+R('js/shots4.mjs',[["...impact({t:105.4,p:add(org(s.F(106.2)),[.6,-1.6,1.4]),R:6,n:14,h:.5,sigma:.75,life:2.2,seed:46,alb:[.25,.205,.17]},tt)","...dustRing({t:105.75,p:add(org(s.F(106.2)),[.2,-1.1,1.2]),puffs:1,vary:1,n:30,R:3.6,s:.60,k:2.2,up:.25,life:1.9,sigma:.95,alb:[.33,.28,.24],seed:46},tt)"],
+["puffs:1,vary:1,n:38,R:3.3,s:.75,k:9","puffs:1,vary:1,n:60,R:3.5,s:.46,k:9"],["puffs:1,vary:1,n:30,R:3.6,s:.95,k:6","puffs:1,vary:1,n:46,R:3.9,s:.60,k:6"],
+["return{glob:{puddle:.10,wet:.9},cam,hero:d.H,","return{rim:mul([70,110,180],1.2+5*u),glob:{puddle:.10,wet:.9},cam,hero:d.H,"]]);
+R('js/shots5.mjs',[["p:[-10.5,76,Z5-5],R:7.5,","p:[-10.0,76,Z5-5.4],R:11,"],["R:10,n:26,h:1.5,sigma:1.7,alb:[.37,.31,.26]","R:12,n:34,h:1.7,sigma:2.2,alb:[.33,.27,.22]"],["R:14,n:26,h:1.5,sigma:.85,alb:[.37,.31,.26]","R:14,n:26,h:1.5,sigma:.85*(.45+.55*ss(130.8,131,tt)),alb:[.37,.31,.26]"],
+["return{cam,hero:h,crack:.95,ex:[...far,...plates(t),...sword(SW,{noBlade:true,e:1.2,SH})]","return{rim:[70,105,170],cam,hero:h,crack:.95,ex:[...far,...plates(t),...sword(SW,{noBlade:true,e:1.2,SH})]"]]);
+R('js/shots6.mjs',[["return{headS:1.15,fine:t<175.6?1:0,","return{rim:mul([150,125,95],ss(175.4,175.8,t)),headS:1.15,fine:t<175.6?1:0,"]]);
+// one shared edge light: two small lights behind the soldier, seen from wherever the camera is
+R('js/film_core.mjs',[["const L=[];const pre=o.crack||0;if(o.hero){","const L=[];const pre=o.crack||0;if(o.rim&&o.hero&&o.cam){const J0=heroInst(o.hero).J.chest,c=[J0[3],J0[7],J0[11]],v=norm(sub(c,o.cam.p)),q=norm(cross([0,1,0],v));o.lights=[...(o.lights||[]),...[-1,1].map(k=>({type:0,p:add(add(c,mul(v,.95)),add(mul(q,1.15*k),[0,.85,0])),r:.2,e:mul(o.rim,k>0?1:.6),range:2.6,nf:1}))];}if(o.hero){"]]);
+R('work/extend.mjs',[["Math.max(-26000,Math.min(26000,Math.round(v+gr*(c?1.06:.94))))","Math.max(-26000,Math.min(26000,Math.round((v+gr*(c?1.06:.94))*.90)))"]]);

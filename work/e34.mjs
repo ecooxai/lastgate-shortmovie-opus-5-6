@@ -1,0 +1,4 @@
+import R from './ed.mjs'; import fs from 'fs';
+R('js/shots3.mjs',[["const a=norm(dS),b=norm(dE);let M=norm(add(a,b));M=norm(sub(M,mul(V,dot(M,V))));let N=norm(cross(V,M));if(dot(N,sub(a,b))<0)N=mul(N,-1);const x=norm(add(mul(M,.80),mul(N,.60))),y=norm(sub(mul(M,.80),mul(N,.60)));","const a=norm(dS),b=norm(dE);/* along the line between the two fighters, each leaning off it the same way */let A=sub(b0,a0);A=norm(sub(A,mul(V,dot(A,V))));let N=norm(cross(V,A));if(N[1]<0)N=mul(N,-1);const x=norm(add(mul(A,.78),mul(N,.62))),y=norm(add(mul(A,-.78),mul(N,.62)));"],
+["sub(vlerp(mid,xp(SW,[.72,0,0]),Math.exp(-(((t-75.385)/.30)**2))),mul(dE,.72))","sub(mid,mul(dE,.8))"]]);
+R('js/film_core.mjs',[["(q.cus||[0])[0]||0,.42,0,0]:q.cus,seed:7","(q.cus||[0])[0]||0,o.armDirt&&q.part==='farm'?.95:.42,0,0]:q.cus,seed:7"]]);
