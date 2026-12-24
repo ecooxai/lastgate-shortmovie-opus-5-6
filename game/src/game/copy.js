@@ -4,7 +4,7 @@ export const KIND={
  copy:{hp:74,speed:4.4,atk:[['c1',5],['c2',3],['c3',1.4]],cd:[.8,1.9],poise:1,score:100,eye:[34,13,3]},
  elite:{hp:170,speed:5.2,dual:1,atk:[['r1',4],['c2',2],['c3',2],['c1',2]],cd:[.8,1.8],poise:46,score:300,eye:[40,8,2],k:1.06},
  thrower:{hp:78,speed:4.6,far:12,atk:[['t1',1]],cd:[1.4,2.8],poise:1,score:180,eye:[40,20,5],k:.98},
- shield:{hp:104,speed:3.7,turn:1.9,plate:150,atk:[['c1',3],['c2',2],['c3',1]],cd:[1.2,2.4],poise:1,score:260,eye:[44,22,3],k:1.05},
+ shield:{hp:135,speed:3.7,turn:1.9,plate:150,atk:[['c1',3],['c2',2],['c3',1]],cd:[1.2,2.4],poise:1,score:260,eye:[44,22,3],k:1.05},
  stalker:{hp:96,speed:6.6,cloak:1,atk:[['r2',3],['c2',2],['c3',2]],cd:[1.2,2.6],poise:1,score:220,eye:[10,30,40],k:1},
  brute:{hp:330,speed:3.1,rate:.82,armor:1,atk:[['c3',2.4],['b2',3],['b1',2.4]],cd:[1.0,2.2],poise:150,score:600,eye:[44,6,2],k:1.42},
  rival:{hp:2900,speed:6.0,dual:1,atk:[['r1',4],['r2',3],['c3',2.4],['c2',2],['dash',2]],cd:[.45,1.2],poise:120,score:2500,eye:[34,13.5,3.2],boss:1,name:'THE RIVAL'} };
