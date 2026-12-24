@@ -19,3 +19,4 @@ work/review/*
 !work/review/*.md
 # built game
 game/dist/
+game/work.pid

@@ -1,0 +1,11 @@
+export * from '../../../js/m.mjs';
+import {clamp,lerp} from '../../../js/m.mjs';
+export const TAU=Math.PI*2, DEG=Math.PI/180;
+export const damp=(a,b,k,dt)=>b+(a-b)*Math.exp(-k*dt);
+export const wrap=a=>{a=(a+Math.PI)%TAU;if(a<0)a+=TAU;return a-Math.PI;};
+export const angTo=(a,b,m)=>{const d=wrap(b-a);return a+clamp(d,-m,m);};
+export const dampAng=(a,b,k,dt)=>a+wrap(b-a)*(1-Math.exp(-k*dt));
+export const rand=(a=0,b=1)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0];
+export const hyp=(x,z)=>Math.sqrt(x*x+z*z);
+export const sm=x=>{x=clamp(x);return x*x*(3-2*x);};
+export const slerpv=(a,b,t)=>{const d=clamp(a[0]*b[0]+a[1]*b[1]+a[2]*b[2],-1,1);if(d>.9995)return[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)];const w=Math.acos(d),s=Math.sin(w)||1e-6,p=Math.sin((1-t)*w)/s,q=Math.sin(t*w)/s;return[a[0]*p+b[0]*q,a[1]*p+b[1]*q,a[2]*p+b[2]*q];};
