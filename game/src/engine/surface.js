@@ -57,7 +57,7 @@ export function surfaceMaterial(o={}){ const P=palette(); const mat=new THREE.Me
   // soot, wetness
   const b=select(type.equal(3).or(type.equal(13)).or(type.equal(11)),float(0),saturate(burn.mul(q1.x.mul(1.4).add(1)))); base.assign(mix(base,vec3(.02),b.mul(.85))); metal.mulAssign(b.mul(-.6).add(1)); rough.assign(mix(rough,.85,b));
   n.assign(normalize(n.add(bmp))); const nv=dot(n,V); n.assign(normalize(n.add(V.mul(max(float(.04).sub(nv),0))))); const w=U.wet.mul(saturate(n.y.mul(.7).add(.35)).mul(.65).add(.35)); base.mulAssign(select(metal.lessThan(.5),w.mul(-.35).add(1),float(1))); rough.assign(mix(rough,rough.mul(.5),w));
-  emis.addAssign(vec3(U.flash).mul(vJ.z));
+  emis.addAssign(vec3(U.flash).mul(vJ.z)); emis.addAssign(select(vJ.w.greaterThan(0),vec3(1,.40,.13),vec3(.34,.62,1)).mul(abs(vJ.w)).mul(pow(saturate(dot(n,V)).oneMinus(),2.6)).mul(smoothstep(-.5,.7,n.y).mul(.8).add(.2)));
   sMet.assign(metal); sRgh.assign(rough); sEmi.assign(emis); sNrm.assign(n); sAo.assign(a1.mul(-.6).add(1)); return vec4(max(base,0),1); });
  mat.colorNode=S(); mat.metalnessNode=sMet; mat.roughnessNode=sRgh.clamp(.06,1); mat.emissiveNode=sEmi; mat.normalNode=normalize(cameraViewMatrix.mul(vec4(sNrm,0)).xyz); mat.aoNode=sAo;
  return mat; }
