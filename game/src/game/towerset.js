@@ -1,6 +1,6 @@
 // the places of the tower chapter and the rules that belong to them: glass that breaks, desks that fly, enemies that fall out
 import {T,RX,RY,RZ,S,mul3,rand,pick,clamp,hyp,lerp,damp} from './math.js'; import {LOOKS} from '../engine/looks.js'; import {Level} from './level.js'; import {table,meshes} from '../engine/assets.js';
-import {towerMeshes,Lay,Glass,Soft,skyline,Y,Z,HX,BAY,CEIL,ROOF} from './tower.js';
+import {G as EG} from '../engine/render.js'; import {towerMeshes,Lay,Glass,Soft,skyline,Y,Z,HX,BAY,CEIL,ROOF} from './tower.js';
 const ZA=Z,ZB=Z+30,ZC=Z+60,ZD=Z+90,HIGH=11.2;
 const rng=s=>()=>(s=s*48271%2147483647)/2147483647;
 // what both floors share: panes, soft things, falling out
@@ -26,7 +26,7 @@ export const office={ bundles:['avenue','ship'],bed:{rain:.16,wind:.12,war:.2}, 
   desks.forEach(([x,z,a],i)=>{l.put('w_desk',mul3(T(x,Y,z),RY(a)));const c=mul3(T(x,Y,z),RY(a),T((r()-.5)*.5,0,.72+r()*.35),RY((r()-.5)*80+180));l.put('w_chair',c);}); for(const [x,z,a] of sofas)l.put('w_sofa',mul3(T(x,Y,z),RY(a))); for(const [x,z] of trees)l.put('w_tree',mul3(T(x,Y,z),RY(r()*360)));
   const racks=[];for(let z=ZC+5;z<ZD-7;z+=.84)for(const x of[-7.2,-2.6,2.6,7.2]){const k=((z-ZC-5)/.84|0)%11;if(k>6)continue;racks.push([x+(x>0?.0:0),z]);} racks.forEach(([x,z])=>l.put('w_rack',mul3(T(x,Y,z),RY(90)),{seed:r()*40}));
   for(let i=0;i<14;i++){const x=(r()-.5)*22,z=ZA+4+r()*24;l.put('w_paper',mul3(T(x,Y+.01,z),RY(r()*360)));}
-  skyline(l,0,Z+40); W.L=E.pools.addStatics(l.done(),{lod:5,minPx:260}); for(const s of W.L)if(/^t\d/.test(s.name))s.min=1e4;
+  skyline(l,0,Z+40,46,8);/* without the one that stands in the sun */ W.L=E.pools.addStatics(l.done(),{lod:5,minPx:260}); for(const s of W.L)if(/^t\d/.test(s.name))s.min=1e4;
   // solid things
   const soft=new Soft(W);let di=0; for(const s of W.L){ if(s.name==='w_desk'){const b=L.addMesh(s.name,s.M,{kt:.72});b.top=Y+.78;const ch=W.L.find(q=>q.name==='w_chair'&&Math.hypot(q.x-s.x,q.z-s.z)<1.6&&!q.used);if(ch)ch.used=1;soft.add(b,[s,ch].filter(Boolean),{hp:12,paper:1,bits:[['w_top',.75,1],['w_div',1.0,1],['w_mon',1.0,1],['w_chair',.1,1]]});}
    else if(s.name==='w_sofa')L.addMesh(s.name,s.M,{});else if(s.name==='w_tree'){const b=L.addMesh(s.name,s.M,{});b.hx=b.hz=1.25;b.top=Y+.6;b.r=1.8;} else if(s.name==='w_rack'){const b=L.addMesh(s.name,s.M,{k:1});b.top=Y+2.24;soft.add(b,[s],{hp:55,spark:46,bits:[['w_door',.6,1],['w_door',1.6,1],['w_mon',1.2,2]]});} else if(s.name==='w_wall'&&Math.abs(s.M[0])>.5){const b=L.addMesh(s.name,s.M,{k:1});b.r+=.2;} else if(/^w_col/.test(s.name)){const b=L.addMesh(s.name,s.M,{});b.hx=b.hz=s.name==='w_col'?.38:.44;b.r=.7;} }
@@ -36,7 +36,7 @@ export const office={ bundles:['avenue','ship'],bed:{rain:.16,wind:.12,war:.2}, 
   G.build(); E.setRoad({w:HX*2,l:90,z:Z+45,y:Y,lanes:false,tile:true}); E.setLook(LOOKS.tower); common(W,G,soft); W.fx.indoor=true;W.wet=.12;W.wind=[-.8,.1,.3];W.fx.clear();W.fx.dustC=[.12,.115,.11];W.power=1;W.dark=0;
   // broken already: the first look out
   for(const q of G.p)if(q.y<Y+1&&(q.z>ZA+9&&q.z<ZA+14&&q.x<0||q.z>ZB+12&&q.z<ZB+17&&q.x>0))G.set(q,2);
-  W.ticks.push(lampTick(W),dt=>{ const P=W.player.pos,c=clamp((W.cam.pos[2]-ZC+2)/5); W.dark=damp(W.dark||0,c||0,3,dt); E.amb.intensity=W.amb0*lerp(1,.36,W.dark);E.scene.environmentIntensity=W.env0*lerp(1,.32,W.dark);
+  W.ticks.push(lampTick(W),dt=>{ const P=W.player.pos,c=clamp((W.cam.pos[2]-ZC+2)/5); W.dark=damp(W.dark||0,c||0,3,dt); E.amb.intensity=W.amb0*lerp(1,.36,W.dark);E.scene.environmentIntensity=W.env0*lerp(1,.32,W.dark);EG.fogD.value=LOOKS.tower.fog*lerp(1,.22,W.dark);
    for(const g of W.gates){ if(g.u!==g.to){g.u=clamp(g.u+Math.sign(g.to-g.u)*dt*.8);const m=g.s.M;m[7]=Y+3.42*g.u;g.s.y=Y+1.75+3.42*g.u;g.b.bot=Y+3.42*g.u;g.b.off=g.u>.55;if(Math.random()<dt*30)W.fx.sparks([rand(-4,4),Y+3.5,g.z],3,{c:[14,7,2]});} }
    if(W.dark>.05){ const f=.5+.5*Math.sin(W.time*3.1);for(const z of[ZC+4,ZC+14,ZC+24]){W.E.light(-12.6,Y+3.6,z,[1,.08,.04],46*f*W.dark,14);W.fx.line([-13.4,Y+3.7,z-.3],[-13.4,Y+3.7,z+.3],.09,[8*f*W.dark,.5*f,.2*f]);W.E.light(12.6,Y+3.6,z+5,[1,.08,.04],46*(1-f)*W.dark,14);W.fx.line([13.4,Y+3.7,z+4.7],[13.4,Y+3.7,z+5.3],.09,[8*(1-f)*W.dark,.5*(1-f),.2*(1-f)]);} const a=Math.round((P[2]-ZC)/6)*6+ZC;for(const x of[-4.9,4.9])W.E.light(x,Y+1.7,a,[.2,.65,1],9*W.dark,7); }
    // rain blown in through the holes
