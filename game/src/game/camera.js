@@ -1,0 +1,18 @@
+// third person camera
+import {clamp,damp,dampAng,lerp,wrap,hyp,rand} from './math.js';
+export class Cam{ constructor(W){ this.W=W;this.yaw=0;this.pitch=.16;this.dist=4.6;this.d=4.6;this.p=[0,1.5,0];this.trauma=0;this.fov=58;this.kick=0;this.pos=[0,2,-5];this.look=[0,1.5,0];this.shot=null;this.t=0;this.idle=0; }
+ snap(yaw){ this.yaw=yaw;this.pitch=.14;const p=this.W.player.pos;this.p=[p[0],p[1]+1.5,p[2]];this.d=this.dist; }
+ shake(k){this.trauma=Math.min(1,Math.max(this.trauma,k));}
+ update(dt,inp){ const W=this.W,P=W.player,c=W.E.cam; this.t+=dt; this.trauma=Math.max(0,this.trauma-dt*1.7); this.kick=damp(this.kick,0,7,dt);
+  const moved=Math.abs(inp.lx)+Math.abs(inp.ly)>1e-5; this.idle=moved?0:this.idle+dt; this.yaw=wrap(this.yaw-inp.lx); this.pitch=clamp(this.pitch+inp.ly,-.75,1.15);
+  let dist=4.5,h=1.48,side=.42,fov=58; const lk=P.lock; let big=0; for(const e of W.enemies)if(e.big&&!e.dead){const d=P.distTo(e);if(d<34)big=Math.max(big,clamp((36-d)/12));} dist+=big*3.2;h+=big*.5; let near=0;for(const e of W.enemies)if(!e.dead&&!e.big&&P.distTo(e)<8)near++; dist+=Math.min(1.2,near*.28);
+  if(lk){ const q=lk.lockPoint?.()||[lk.pos[0],lk.pos[1]+1.2,lk.pos[2]],dx=q[0]-P.pos[0],dz=q[2]-P.pos[2],d=hyp(dx,dz); if(!moved||this.idle>.35){this.yaw=dampAng(this.yaw,Math.atan2(dx,dz)-.10,d<1.6?1.2:5.5,dt);const el=Math.atan2(q[1]-P.pos[1]-1.5,Math.max(2.5,d));this.pitch=damp(this.pitch,clamp(.17-el*.75,-.62,.6),4,dt);} side=.62; }
+  else if(this.idle>1.1&&P.speed>3&&P.state==='move'){const rel=wrap(Math.atan2(P.vel[0],P.vel[2])-this.yaw);if(Math.abs(rel)<2.3)this.yaw=wrap(this.yaw+clamp(rel,-1,1)*dt*.85);this.pitch=damp(this.pitch,.15,.7,dt);}
+  if(P.state==='move'&&inp.sprint&&P.speed>7.5)fov+=6; if(P.state==='leap')fov+=11; if(W.eScale<.9)fov-=6; fov+=this.kick; this.fov=damp(this.fov,fov,7,dt); this.dist=damp(this.dist,dist,2.6,dt);
+  const k=1-Math.exp(-14*dt),ky=1-Math.exp(-9*dt); this.p[0]+=(P.pos[0]-this.p[0])*k;this.p[2]+=(P.pos[2]-this.p[2])*k;this.p[1]+=(P.pos[1]+h-this.p[1])*ky; const lag=hyp(P.pos[0]-this.p[0],P.pos[2]-this.p[2]);if(lag>1.6){const q=(lag-1.6)/lag;this.p[0]+=(P.pos[0]-this.p[0])*q;this.p[2]+=(P.pos[2]-this.p[2])*q;}
+  const cp=Math.cos(this.pitch),fx=Math.sin(this.yaw)*cp,fy=-Math.sin(this.pitch),fz=Math.cos(this.yaw)*cp; const rx=-Math.cos(this.yaw),rz=Math.sin(this.yaw); const a=[this.p[0]+rx*side*.5,this.p[1],this.p[2]+rz*side*.5]; const b=[this.p[0]+rx*side-fx*this.dist,this.p[1]-fy*this.dist,this.p[2]+rz*side-fz*this.dist];
+  const L=W.level,fl=L.y+.28; let t=1; if(b[1]<fl)t=Math.min(t,(a[1]-fl)/(a[1]-b[1])); const B=L.cam; for(const [i,lo,hi] of[[0,B.x0,B.x1],[2,B.z0,B.z1]]){if(b[i]<lo)t=Math.min(t,(a[i]-lo)/(a[i]-b[i]));if(b[i]>hi)t=Math.min(t,(hi-a[i])/(b[i]-a[i]));} t=clamp(Math.min(t,L.ray(a,b,.22)),.1,1); const want=this.dist*t; this.d=want<this.d?damp(this.d,want,30,dt):damp(this.d,want,4,dt); const u=clamp(this.d/this.dist,.05,1);
+  this.pos=[lerp(a[0],b[0],u),lerp(a[1],b[1],u),lerp(a[2],b[2],u)]; let look=[this.pos[0]+fx*10,this.pos[1]+fy*10,this.pos[2]+fz*10]; let pos=this.pos,fv=this.fov;
+  if(this.shot){const s=this.shot;s.t+=dt;const r=s.f(s.t/s.d,s.t);if(r){pos=r.pos;look=r.look;fv=r.fov||50;}if(s.t>=s.d){this.shot=null;s.end?.();}}
+  const s=this.trauma**2*W.shakeK,T=this.t*31,n=(q)=>Math.sin(T*1.0+q*17)*.6+Math.sin(T*1.7+q*5.3)*.4; c.fov=fv;c.position.set(pos[0]+n(1)*s*.10,pos[1]+n(2)*s*.10,pos[2]+n(3)*s*.10); c.lookAt(look[0]+n(4)*s*.35,look[1]+n(5)*s*.35,look[2]+n(6)*s*.2); c.rotateZ(n(7)*s*.035); c.updateProjectionMatrix();c.updateMatrixWorld(); this.lookAt=look; }
+ play(d,f,end){this.shot={t:0,d,f,end};} }
