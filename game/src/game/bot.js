@@ -5,6 +5,7 @@ export function makeBot({skill=.85,seed=1}={}){ let r=seed*7919%2147483647; cons
   // danger first
   for(const e of L){ const k=e.threat?.(P); if(k){ if(k.t<.13&&seen!==k.id){seen=k.id;if(rnd()<skill){if(k.jump){c.hit.jump=true;return c;}if(!k.red&&rnd()<.4){c.hit.parry=true;hold=.05;return c;}c.hit.dodge=true;c.mag=1;c.dir=k.dir??Math.atan2(P.pos[0]-e.pos[0],P.pos[2]-e.pos[2])+(rnd()<.5?1.3:-1.3);return c;}} } }
   for(const s of W.shots)if(s.kind==='bolt'&&!s.back&&seen!==s){const d=Math.hypot(s.p[0]-P.pos[0],s.p[1]-P.pos[1]-1,s.p[2]-P.pos[2]);if(d<4.2){seen=s;if(rnd()<skill){if(rnd()<.6)c.hit.parry=true;else{c.hit.dodge=true;c.mag=1;c.dir=P.yaw+1.5;}return c;}}}
+  for(const s of W.shots)if(s.kind==='ewave'&&!s.done&&seen!==s&&hyp(s.p[0]-P.pos[0],s.p[2]-P.pos[2])<3){seen=s;if(rnd()<skill){c.hit.jump=true;return c;}}
   if(!L.length){const g=W.goal;if(g){go(g);c.sprint=hyp(g[0]-P.pos[0],g[2]-P.pos[2])>6;c.held.dodge=c.sprint;if(P.combat&&0)c.mag=0;const dx=P.pos[0]-(P.bx??1e9),dz=P.pos[2]-(P.bz??1e9);P.bt=(P.bt||0)+dt;if(P.bt>.5){if(hyp(dx,dz)<.5&&hyp(g[0]-P.pos[0],g[2]-P.pos[2])>1.5)c.hit.jump=true;P.bx=P.pos[0];P.bz=P.pos[2];P.bt=0;}}return c;}
   if(P.storm>=100&&(L.length>=3||L.some(e=>e.boss||e.big))&&cd<0){c.hit.storm=true;cd=.6;return c;}
   // leap when something offers itself
