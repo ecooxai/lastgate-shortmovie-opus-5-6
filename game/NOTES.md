@@ -63,6 +63,7 @@ This is not a real display's fps. `batch` waits once per 10 frames, `frame` wait
 | 11:13 | where the bunches of long frames come from (`tools/control.mjs`) | an almost empty WebGPU page beside the game stalled at the same moments (within about 0.2 s, 5 minutes recorded). Alone, with no game running, the empty page still had 11 frames of 70 to 526 ms in 4 s. So they come from other GPU use on this machine |
 | 11:03 | real time, pixel ratio 2 (1512 x 900 window, drawn at 2268 x 1350), high, 10 s each | middle frame 16.6 to 16.9 ms in all six runs (headless Chrome is tied to 60 Hz). 95th percentile 18.5 to 20.2 ms in five; the WebGPU chase run fell into a bunch of long frames (134 ms) |
 | 11:17 | hits on bosses give score; reward cards sit above the road while riding | bots win the last stage of all five chapters (three on WebGPU, two on WebGL), no errors |
+| 11:24 | fire, smoke and flying rubble thin out where they stand between the eye and the hero; on the bridge the camera stays inside the railing | before, 2 of 2 breach pictures hid the hero; after, visible in 8 of 8 (bridge and breach). Bridge framing over 6 seeded runs per stage: hero out of the picture 0 to 0.5 % of the time (0 before). Bots win all five chapters, bridge also on hard WebGL. Breach stage 2, high 1080p, batch: WebGPU 5.3 ms, WebGL 7.7 ms |
 
 ## Not tested
 A real gamepad, a real display's frame rate, other browsers, other GPUs, a human player. Sound was checked for names and peaks only; nobody has listened.
