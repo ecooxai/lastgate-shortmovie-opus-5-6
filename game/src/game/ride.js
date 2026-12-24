@@ -24,11 +24,13 @@ export class Ride{ constructor(W,o={}){ this.W=W;const P=this.P=W.player;P.makeR
  // ---- road ahead
  // dens: 0 empty road, 1 single wrecks, 2 rows with one gap, 3 tight
  row(z){ const d=this.dens,K=this.W.scene.kit; const put=(k,x,a=0,o)=>{const q=K[k];if(!q)return;const c=Math.abs(Math.cos(a)),s=Math.abs(Math.sin(a));this.obs.push({k:q,x,z:z+(o?.dz||0),a,hx:q.hx*c+q.hz*s,hz:q.hx*s+q.hz*c,top:q.top,low:q.top<1.25,seed:rand(1,30),burn:o?.burn||0,fire:o?.burn&&this.W.fx.fires.length<14});}; const cars=Object.keys(K).filter(k=>/car/.test(k)),low=Object.keys(K).filter(k=>!/car/.test(k)); const g=this.gap=clamp(this.gap+rand(-8,8),-LANE+2.6,LANE-2.6),w=d>2?2.5:3.1;
-  const u=Math.random(); if(d<2||u<.30){ // a few wrecks, never on the open line
-    for(let i=0;i<(d>2?3:d);i++){const x=rand(-LANE,LANE);if(Math.abs(x-g)>w+1.6)put(pick(cars),x,rand(0,6.28),{dz:rand(-5,5),burn:Math.random()<.45?.7:0});} if(d<2&&Math.random()<.5)for(let i=0;i<3;i++)put(pick(low),-g*.7+(i-1)*2.1,Math.PI/2*0+rand(-.1,.1)); }
-  else if(u<.62){ for(let x=-LANE;x<=LANE;x+=2.25)if(Math.abs(x-g)>w+.7)put(low[0],x,rand(-.12,.12),{dz:rand(-.4,.4)}); } // a barrier with a gap: low enough to hop
+  const u=Math.random(),n0=this.obs.length; if(d<2||u<.30){ // a few wrecks, never on the open line
+    for(let i=0;i<(d>2?3:d);i++){const x=rand(-LANE,LANE);if(Math.abs(x-g)>w+1.6)put(pick(cars),x,rand(0,6.28),{dz:rand(-5,5),burn:Math.random()<.45?.7:0});} if(d<2&&Math.random()<.5)for(let i=0;i<3;i++)put(pick(low),-g*.7+(i-1)*2.1,rand(-.1,.1)); }
+  else if(u<.62){ {const h=Math.random()<.4;for(let x=-LANE;x<=LANE+1;x+=h?2.1:2.9)if(Math.abs(x-g)>w+(h?.9:1.4))put(h?'p_hedge':'p_jersey',x,h?rand(-.3,.3):Math.PI/2+rand(-.1,.1),{dz:rand(-.4,.4)});} } // a barrier with a gap: low enough to hop
   else if(u<.84){ for(const s of[-1,1]){let x=g+s*(w+2.3);while(Math.abs(x)<LANE+1){put(pick(cars),x,Math.PI/2+rand(-.35,.35),{dz:rand(-2.5,2.5),burn:Math.random()<.3?.7:0});x+=s*rand(4.6,5.4);}} }
-  else for(let x=-LANE;x<=LANE;x+=2.25)put(low[low.length-1],x,rand(-.06,.06)); // the whole width: hop it
+  else for(let x=-LANE;x<=LANE+1;x+=2.85)put('p_jersey',x,Math.PI/2+rand(-.05,.05)); // the whole width: hop it
+  // nothing tall may reach into the open lane
+  this.obs=this.obs.filter((o,i)=>i<n0||o.low||Math.abs(o.x-g)>o.hx+1.35);
  }
  roadStep(){ const pz=this.P.pos[2]; if(this.dens>0&&!this.W.choice){ while(this.nextRow<pz+AHEAD){this.row(this.nextRow);this.nextRow+=[0,58,56,46][this.dens]*rand(.85,1.2);} } else this.nextRow=Math.max(this.nextRow,pz+AHEAD*.62); for(let i=this.obs.length-1;i>=0;i--)if(this.obs[i].z<pz-14||this.obs[i].gone)this.obs.splice(i,1); }
  clearRoad(d=30){ const pz=this.P.pos[2];this.obs=this.obs.filter(o=>o.z<pz+d);this.nextRow=pz+AHEAD*.7; }
