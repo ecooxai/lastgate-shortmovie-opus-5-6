@@ -6,7 +6,7 @@ const rng=s=>()=>(s=s*48271%2147483647)/2147483647;
 // what both floors share: panes, soft things, falling out
 const common=(W,G,soft)=>{ W.glass=G;W.soft=soft;W.props.soft=soft; W.unbuild=()=>{G.dispose();W.glass=null;W.soft=null;W.props.soft=null;W.unbuild=null;W.fx.indoor=false;W.E.amb.intensity=W.amb0;}; W.amb0=W.E.amb.intensity;W.env0=W.E.scene.environmentIntensity; };
 // ceiling lamps: some dead, some failing
-const lampTick=W=>dt=>{ const t=W.time,P=W.player.pos,q=W.lamps; let n=0; for(const l of q){ const s=l.s,z=s.z-P[2],x=s.x-P[0],d2=z*z+x*x; let k=l.k; if(l.f)k*=Math.sin(t*l.f)+Math.sin(t*l.f*2.7+l.s.seed)>-.3?1:.06; k*=W.power??1; if(l.dead)k=0; s.heat=k; if(k>.1&&d2<200&&++n<40)W.E.light(s.x,s.y-1.1,s.z,l.c||[1,.90,.76],l.i*k,10); } };
+const lampTick=W=>dt=>{ for(const s of W.rings||[])W.E.light(s.x,s.y-2.2,s.z,[.84,.92,1],70*(W.power??1),15); const t=W.time,P=W.player.pos,q=W.lamps; let n=0; for(const l of q){ const s=l.s,z=s.z-P[2],x=s.x-P[0],d2=z*z+x*x; let k=l.k; if(l.f)k*=Math.sin(t*l.f)+Math.sin(t*l.f*2.7+l.s.seed)>-.3?1:.06; k*=W.power??1; if(l.dead)k=0; s.heat=k; if(k>.1&&d2<200&&++n<40)W.E.light(s.x,s.y-1.1,s.z,l.c||[1,.90,.76],l.i*k,10); } };
 export const office={ bundles:['avenue','ship'],bed:{rain:.16,wind:.12,war:.2}, build(W){ const E=W.E;towerMeshes();E.pools.statics=[]; const l=new Lay(),r=rng(77),G=new Glass(W);
   const L=W.level=new Level({x0:-HX+.15,x1:HX-.15,z0:ZA+.4,z1:ZD-.6,y:Y});L.cam={x0:-HX+.45,x1:HX-.45,z0:ZA+.35,z1:ZD-.5};L.edge={x0:-HX-.1,x1:HX+.1,z0:ZA-1,z1:ZD+1};L.ceil=z=>Y+(z>ZB&&z<ZC?HIGH-.15:CEIL-.12);
   // outer walls, both storeys. the server hall has panels where the others have glass
@@ -32,11 +32,11 @@ export const office={ bundles:['avenue','ship'],bed:{rain:.16,wind:.12,war:.2}, 
    else if(s.name==='w_sofa')L.addMesh(s.name,s.M,{});else if(s.name==='w_tree'){const b=L.addMesh(s.name,s.M,{});b.hx=b.hz=1.25;b.top=Y+.6;b.r=1.8;} else if(s.name==='w_rack'){const b=L.addMesh(s.name,s.M,{k:1});b.top=Y+2.24;soft.add(b,[s],{hp:55,spark:46,bits:[['w_door',.6,1],['w_door',1.6,1],['w_mon',1.2,2]]});} else if(s.name==='w_wall'&&Math.abs(s.M[0])>.5){const b=L.addMesh(s.name,s.M,{k:1});b.r+=.2;} else if(/^w_col/.test(s.name)){const b=L.addMesh(s.name,s.M,{});b.hx=b.hz=s.name==='w_col'?.38:.44;b.r=.7;} }
   // shutters between the rooms
   W.gates=[ZB,ZC].map(z=>{const l=new Lay();l.put('w_shut',T(0,Y,z));const s=E.pools.addStatics(l.done(),{minPx:9999})[0];const b={x:0,z,cs:1,sn:0,hx:4,hz:.12,top:Y+3.5,bot:Y,name:'gate',r:4.1};L.boxes.push(b);return{s,b,u:0,to:0,z};}); L.grid();
-  W.lamps=W.L.filter(s=>s.name==='w_lamp').map(s=>{const q=r(),c=s.z>ZC;return{s,k:c?1:q<.16?0:.85+.25*r(),f:q>.82?4+r()*9:0,i:c?13:17,cz:c};});
+  W.rings=W.L.filter(s=>s.name==='w_ring'); W.lamps=W.L.filter(s=>s.name==='w_lamp').map(s=>{const q=r(),c=s.z>ZC;return{s,k:c?1:q<.16?0:.85+.25*r(),f:q>.82?4+r()*9:0,i:c?13:17,cz:c};});
   G.build(); E.setRoad({w:HX*2,l:90,z:Z+45,y:Y,lanes:false,tile:true}); E.setLook(LOOKS.tower); common(W,G,soft); W.fx.indoor=true;W.wet=.12;W.wind=[-.8,.1,.3];W.fx.clear();W.fx.dustC=[.12,.115,.11];W.power=1;W.dark=0;
   // broken already: the first look out
   for(const q of G.p)if(q.y<Y+1&&(q.z>ZA+9&&q.z<ZA+14&&q.x<0||q.z>ZB+12&&q.z<ZB+17&&q.x>0))G.set(q,2);
-  W.ticks.push(lampTick(W),dt=>{ const P=W.player.pos,c=clamp((W.cam.pos[2]-ZC+2)/5); W.dark=damp(W.dark,c,3,dt); E.amb.intensity=W.amb0*lerp(1,.20,W.dark);E.scene.environmentIntensity=W.env0*lerp(1,.18,W.dark);
+  W.ticks.push(lampTick(W),dt=>{ const P=W.player.pos,c=clamp((W.cam.pos[2]-ZC+2)/5); W.dark=damp(W.dark,c,3,dt); E.amb.intensity=W.amb0*lerp(1,.36,W.dark);E.scene.environmentIntensity=W.env0*lerp(1,.32,W.dark);
    for(const g of W.gates){ if(g.u!==g.to){g.u=clamp(g.u+Math.sign(g.to-g.u)*dt*.8);const m=g.s.M;m[7]=Y+3.42*g.u;g.s.y=Y+1.75+3.42*g.u;g.b.bot=Y+3.42*g.u;g.b.off=g.u>.55;if(Math.random()<dt*30)W.fx.sparks([rand(-4,4),Y+3.5,g.z],3,{c:[14,7,2]});} }
    if(W.dark>.05){ const f=.5+.5*Math.sin(W.time*3.1);for(const z of[ZC+4,ZC+14,ZC+24]){W.E.light(-12.6,Y+3.6,z,[1,.08,.04],46*f*W.dark,14);W.fx.line([-13.4,Y+3.7,z-.3],[-13.4,Y+3.7,z+.3],.09,[8*f*W.dark,.5*f,.2*f]);W.E.light(12.6,Y+3.6,z+5,[1,.08,.04],46*(1-f)*W.dark,14);W.fx.line([13.4,Y+3.7,z+4.7],[13.4,Y+3.7,z+5.3],.09,[8*(1-f)*W.dark,.5*(1-f),.2*(1-f)]);} const a=Math.round((P[2]-ZC)/6)*6+ZC;for(const x of[-4.9,4.9])W.E.light(x,Y+1.7,a,[.2,.65,1],9*W.dark,7); }
    // rain blown in through the holes
