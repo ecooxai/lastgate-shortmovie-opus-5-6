@@ -1,5 +1,5 @@
 // chapters are lists of stages; a stage is a generator that yields a number of seconds or a test to wait for
-import {Copy} from './copy.js'; import {Level} from './level.js'; import {LOOKS} from '../engine/looks.js'; import {layouts,loadBundle} from '../engine/assets.js'; import {rand,pick,clamp} from './math.js';
+import {Copy} from './copy.js'; import {Giant} from './giant.js'; import {Level} from './level.js'; import {LOOKS} from '../engine/looks.js'; import {layouts,loadBundle} from '../engine/assets.js'; import {rand,pick,clamp} from './math.js';
 export const FIRES=[[-13.2,.6,22,1.5],[13.4,.8,38,1.7],[-9.2,.7,52,1.2],[9.4,.5,60,1.2],[-13.8,.8,74,1.8],[13.6,.5,-12,1],[9,.9,7,.9]];
 const SOLID=[[/^(car\d|bus|p_jersey|k_)/,{}],[/^rub/,{min:.55,low:.5}],[/^(p_lamp|p_sig|p_pole)/,{}]];
 export class Director{ constructor(W){this.W=W;this.gen=null;this.wait=0;this.test=null;}
@@ -11,4 +11,5 @@ const spawnRing=(W,kind,n,o={})=>{ const P=W.player.pos; for(let i=0;i<n;i++){ c
 function* wave(W,list,text){ W.waveN=(W.waveN||0)+1; for(const [k,n,o] of list)spawnRing(W,k,n,o); W.audio?.music('combat'); yield()=>{W.ui?.objective(text,`${W.alive()} left`);return W.alive()===0;}; yield 1.6; }
 export const CH={ 1:{name:'The Avenue',sub:'Hold the gate',scene:avenue,start:[0,0,-34],yaw:0,stages:[
  function*(W){ W.audio?.music('calm'); yield 1.2; W.say('They wear your shape. Do not hesitate.',3.4,'Command'); W.ui?.objective('Go down the avenue','Left click strikes, Shift dodges, F parries'); yield()=>W.player.pos[2]>-22||W.time>14; yield* wave(W,[['copy',2,{r0:18,r1:22}]],'Hold the gate'); W.say('More of them. Watch the blade: when it glows, it falls.',3.6,'Command'); yield* wave(W,[['copy',3,{drop:1,r0:7,r1:12}]],'Hold the gate'); },
- function*(W){ yield* wave(W,[['copy',3],['copy',2,{drop:1,r0:8,r1:12}]],'Second wave'); W.say('Red edge: no guard stops it. Get out of the way.',3.4,'Command'); yield* wave(W,[['elite',1,{drop:1,r0:8,r1:10}],['copy',3]],'Second wave'); } ]} };
+ function*(W){ yield* wave(W,[['copy',3],['copy',2,{drop:1,r0:8,r1:12}]],'Second wave'); W.say('Red edge: no guard stops it. Get out of the way.',3.4,'Command'); yield* wave(W,[['elite',1,{drop:1,r0:8,r1:10}],['copy',3]],'Second wave'); },
+ function*(W){ W.audio?.music('boss'); W.goal=null; const P=W.player.pos; const g=W.add(new Giant(W,[0,0,Math.min(P[2]+46,84)],{hits:2})); W.say('Something big. The ground is telling you.',3,'Command'); yield 3; W.ui?.objective('Bring the giant down','Break both legs, then leap for the core with E'); yield()=>g.dead; W.say('The avenue is ours. For now.',4,'Command'); yield 3.5; } ]} };
