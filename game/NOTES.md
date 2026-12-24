@@ -40,6 +40,9 @@ This is not a real display's fps. `batch` waits once per 10 frames, `frame` wait
 | 09:47 | fixed: enemies meant to break in through the tower windows almost always fell short and dropped down the front, in every seed looked at. Earlier tower wins and tower balance figures were made with those enemies missing | 18 runs: none lost now |
 | 09:47 | fixed: enemies ran against furniture and cars without going round | 6 seeds of 60 s, 7 stages: longest jam 46.5 s before, 2.5 s after; jammed share of far chases in the office 50.7 % before, 3.6 % after |
 | 09:47 | full chapters after these changes | bot wins ch1, ch2 (hard), ch3, ch4 on WebGPU and ch2 on WebGL, no errors |
+| 09:55 | thick beams and smoke fade close to the camera; shadow ripples at low removed; flashes limited | seeded, 60 pictures per stage: worst washed-out frame in breach stage 2, 26.2 % before, 7.1 % after. A limit on explosion light made no difference to these figures |
+| 09:55 | brightness at low, medium, high in real-time play, bridge | all settle at 117 to 120. One of 8 runs of low on WebGL showed 153 to 165; not reproduced, not explained |
+| 10:05 | solids are drawn nearest first | avenue 1080p high, same scene: WebGL 12.3 to 10.6 and 12.6 to 10.8 ms; WebGPU unchanged at 9.2 ms |
 
 ## Not tested
 A real gamepad, a real display's frame rate, other browsers, other GPUs, a human player. Sound was checked for names and peaks only; nobody has listened.
