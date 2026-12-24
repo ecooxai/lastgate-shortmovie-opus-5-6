@@ -82,6 +82,7 @@ This is not a real display's fps. `batch` waits once per 10 frames, `frame` wait
 | 12:54 | Long GPU waits seen in hitch runs explained: an empty control page (tools/control-gpu.mjs) gets the same clusters on this shared machine, up to 747 ms with nothing of the game running; the regular 50-100 ms frame came from the test's own pause every 200 frames | no new shaders and no first uploads in play on either backend; CPU 2-4 ms per frame |
 | 12:55 | Objective hint brighter and larger; HUD text grows on tall screens (1.2x from 1000 px, 1.5x from 1300 px) | looked at 1280x720, 1920x1080, 2560x1440, 2560x1080 |
 | 12:58 | Balance: healing now depends on difficulty (1.2 / .8 / .45), because longer fights with more kills had made Last Stand too easy | 4 runs each, weak (.3) / average (.6) bot, deaths on hard: ch1 0/0, ch2 3/3, ch3 1/1, ch4 5/3; on normal 0/0, 1/1, 0/0, 0/0; all 64 runs finished |
+| 13:02 | Fixed: a file that failed to download left the loading screen up for ever. Now three tries per file, then a message with Try again; the same if the game code itself does not arrive. New tools/net.mjs | chapter 1 at 20 Mbit/s and 60 ms delay starts after 5.2 s; first load 8.9 MB (ch1), 6.5-6.9 (run, 2, 3, endless), 12.6 (ch4), music comes after; net 6 ok, flow 31 ok |
 
 ## Not tested
 A real gamepad, a real display's frame rate, other browsers, other GPUs, a human player. Sound was checked for names and peaks only; nobody has listened.

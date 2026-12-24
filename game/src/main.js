@@ -1,2 +1,2 @@
 const q=new URLSearchParams(location.search);
-if(q.has('lab'))import('./game/lab.js').then(m=>m.lab(q)); else import('./game/boot.js').then(m=>m.boot(q));
+if(q.has('lab'))import('./game/lab.js').then(m=>m.lab(q)); else import('./game/boot.js').then(m=>m.boot(q),e=>{console.error(e);const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;display:grid;place-content:center;gap:16px;text-align:center;color:#e9eff4;font:20px system-ui';d.innerHTML='<p>The game did not load. Check the connection.</p><button style="font:inherit;padding:12px 28px;border:0;border-radius:4px;cursor:pointer">Load again</button>';d.lastChild.onclick=()=>location.reload();document.body.append(d);});
