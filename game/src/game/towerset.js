@@ -36,7 +36,7 @@ export const office={ bundles:['avenue','ship'],bed:{rain:.16,wind:.12,war:.2}, 
   G.build(); E.setRoad({w:HX*2,l:90,z:Z+45,y:Y,lanes:false,tile:true}); E.setLook(LOOKS.tower); common(W,G,soft); W.fx.indoor=true;W.wet=.12;W.wind=[-.8,.1,.3];W.fx.clear();W.fx.dustC=[.12,.115,.11];W.power=1;W.dark=0;
   // broken already: the first look out
   for(const q of G.p)if(q.y<Y+1&&(q.z>ZA+9&&q.z<ZA+14&&q.x<0||q.z>ZB+12&&q.z<ZB+17&&q.x>0))G.set(q,2);
-  W.ticks.push(lampTick(W),dt=>{ const P=W.player.pos,c=clamp((W.cam.pos[2]-ZC+2)/5); W.dark=damp(W.dark,c,3,dt); E.amb.intensity=W.amb0*lerp(1,.36,W.dark);E.scene.environmentIntensity=W.env0*lerp(1,.32,W.dark);
+  W.ticks.push(lampTick(W),dt=>{ const P=W.player.pos,c=clamp((W.cam.pos[2]-ZC+2)/5); W.dark=damp(W.dark||0,c||0,3,dt); E.amb.intensity=W.amb0*lerp(1,.36,W.dark);E.scene.environmentIntensity=W.env0*lerp(1,.32,W.dark);
    for(const g of W.gates){ if(g.u!==g.to){g.u=clamp(g.u+Math.sign(g.to-g.u)*dt*.8);const m=g.s.M;m[7]=Y+3.42*g.u;g.s.y=Y+1.75+3.42*g.u;g.b.bot=Y+3.42*g.u;g.b.off=g.u>.55;if(Math.random()<dt*30)W.fx.sparks([rand(-4,4),Y+3.5,g.z],3,{c:[14,7,2]});} }
    if(W.dark>.05){ const f=.5+.5*Math.sin(W.time*3.1);for(const z of[ZC+4,ZC+14,ZC+24]){W.E.light(-12.6,Y+3.6,z,[1,.08,.04],46*f*W.dark,14);W.fx.line([-13.4,Y+3.7,z-.3],[-13.4,Y+3.7,z+.3],.09,[8*f*W.dark,.5*f,.2*f]);W.E.light(12.6,Y+3.6,z+5,[1,.08,.04],46*(1-f)*W.dark,14);W.fx.line([13.4,Y+3.7,z+4.7],[13.4,Y+3.7,z+5.3],.09,[8*(1-f)*W.dark,.5*(1-f),.2*(1-f)]);} const a=Math.round((P[2]-ZC)/6)*6+ZC;for(const x of[-4.9,4.9])W.E.light(x,Y+1.7,a,[.2,.65,1],9*W.dark,7); }
    // rain blown in through the holes

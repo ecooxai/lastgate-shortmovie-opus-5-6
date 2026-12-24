@@ -1,7 +1,7 @@
 // third person camera
 import {meshes} from '../engine/assets.js'; import {xp,clamp,damp,dampAng,lerp,wrap,hyp,rand} from './math.js';
-export class Cam{ constructor(W){ this.W=W;this.yaw=0;this.pitch=.16;this.dist=4.6;this.d=4.6;this.p=[0,1.5,0];this.trauma=0;this.fov=58;this.kick=0;this.pos=[0,2,-5];this.look=[0,1.5,0];this.shot=null;this.t=0;this.idle=0; }
- snap(yaw){ this.yaw=yaw;this.pitch=.14;const p=this.W.player.pos;this.p=[p[0],p[1]+1.5,p[2]];this.d=this.dist; }
+export class Cam{ constructor(W){ this.W=W;this.yaw=0;this.pitch=.16;this.dist=4.6;this.d=4.6;this.p=[0,1.5,0];this.trauma=0;this.fov=58;this.kick=0;this.pos=[0,2,-5];this.look=[0,1.5,0];this.shot=null;this.t=0;this.idle=0;this.up=0;this.upT=0; }
+ snap(yaw){ this.yaw=yaw;this.pitch=.14;const p=this.W.player.pos;this.p=[p[0],p[1]+1.5,p[2]];this.d=this.dist;this.up=0; }
  shake(k){this.trauma=Math.min(1,Math.max(this.trauma,k));}
  update(dt,inp){ const W=this.W,P=W.player,c=W.E.cam; this.t+=dt; this.trauma=Math.max(0,this.trauma-dt*1.7); this.kick=damp(this.kick,0,7,dt);
   const moved=Math.abs(inp.lx)+Math.abs(inp.ly)>1e-5; this.idle=moved?0:this.idle+dt; this.yaw=wrap(this.yaw-inp.lx); this.pitch=clamp(this.pitch+inp.ly,-.75,1.15);
