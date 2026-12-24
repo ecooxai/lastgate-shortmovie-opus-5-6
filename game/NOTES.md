@@ -78,6 +78,7 @@ This is not a real display's fps. `batch` waits once per 10 frames, `frame` wait
 | 12:33 | Shield bearer: new enemy with the robot's armour plate, blocks from the front, breaks on heavy, launch, thrown blade, blast or enough light hits; in the bridge, the breach and Endless | bots win ch3 normal WebGPU 104 s, ch3 hard WebGL 125 s, ch4 normal WebGL 162 s; Endless from wave 8 to 10; no errors |
 | 12:40 | Flow test pressed keys behind the loading screen when the machine was busy (4 WebGPU input checks failed once, reproduced under load); G.hold shows the loading state and flow/pad wait for it. The game itself was right | under load, before: fails in 1 of 3 rounds; after: 5 rounds of flow 31, pad 17, lost 8, no fails |
 | 12:42 | Shield bearer keeps the plate up until just before its strike; blows from the front do half damage while it still has the plate | 24 bot fights: plate broken first in 17 (before 13), median kill 3.75 s; elite 4, copy 1.75 |
+| 12:49 | Gun posts: new enemy and a new bridge stage 'Silence the guns' (three guns, red beam, bursts stopped by cover, parry returns them); also in the breach and Endless from wave 7, dropped from above | bots win ch3 on easy, normal, hard, ch4 from stage 2; Endless WebGPU to wave 40, WebGL to 24, geometries 550, heap 110-147 MB, no errors; built version flow 31, pad 17, lost 8 |
 
 ## Not tested
 A real gamepad, a real display's frame rate, other browsers, other GPUs, a human player. Sound was checked for names and peaks only; nobody has listened.
