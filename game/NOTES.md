@@ -5,9 +5,10 @@ WebGPU is the default. WebGL starts only when the player picks it on the start s
 
 ## What is in it
 - Chapter 1, The Avenue (6 stages): tutorial, sword bearers, throwers and shells, hunters, brutes, giant.
-- Chapter 2, The Tower (5 stages): office, enemies through the windows, atrium, dark server hall with stalkers, gunship on the roof.
-- Chapter 3, The Bridge (5 stages): shelled run, brutes and throwers, rival duel.
-- Chapter 4, The Breach (5 stages): Titan beams, last line, Warden, the heart.
+- Chapter 2, The Chase (4 stages): hover-bike down an endless street, copies on bikes, hunters, wreck rows, the Alpha, a crash into the tower.
+- Chapter 3, The Tower (5 stages): office, enemies through the windows, atrium, dark server hall with stalkers, gunship on the roof.
+- Chapter 4, The Bridge (5 stages): shelled run, brutes and throwers, rival duel.
+- Chapter 5, The Breach (5 stages): Titan beams, last line, Warden, the heart.
 - Endless: waves that grow, a giant every 5 waves (the gunship every 10th), stalkers from wave 5, a reward every 2. Best wave and score are kept in the browser.
 - Fallen burning blades can be picked up, used as a second blade for 16 s, or thrown (G, gamepad RT).
 - Three difficulty levels, checkpoints with Continue, rewards between stages, cars that explode.
@@ -17,6 +18,8 @@ WebGPU is the default. WebGL starts only when the player picks it on the start s
 - `tools/flow.mjs [base]` start screen, keys, pause, death, retry, backend choice, with and without WebGPU
 - `tools/bench.mjs` frame cost on both backends; `tools/audio.mjs` sound names and peaks; `tools/title.mjs` start screen pictures
 - `tools/pad.mjs` simulated gamepad; `tools/hitch.mjs` long frames; `tools/frame.mjs` how well the camera frames the fight
+- `tools/lost.mjs` lost graphics device; `tools/soak.mjs` memory over many chapter changes
+- In web addresses for tests the chapters are `ch=1`, `run`, `2`, `3`, `4`, `endless`, in story order; the log below uses these ids
 
 ## How frame cost is measured
 Headless Chrome on the shared Mac. The bot plays, each frame is submitted and the GPU is waited for: ms = CPU + GPU.
@@ -57,6 +60,8 @@ This is not a real display's fps. `batch` waits once per 10 frames, `frame` wait
 | 10:49 | a lost graphics device shows a message and a reload button instead of a frozen picture | `tools/lost.mjs`, 8 checks pass. WebGL with a real lost context; WebGPU only by calling the callback |
 | 10:52 | fixed: every chapter change leaked graphics memory (environment map generator, road mirror) | `tools/soak.mjs`: textures 36 to 106 in 6 rounds of 6 chapters before, 22 in every round now. Picture after a chapter change equals a direct load within 0.6 of 255 |
 | 10:57 | the chase ends with a ramp and a crash through the one lit storey of a tower | pictures; bot wins easy, normal (WebGPU) and hard (WebGL) |
+| 11:13 | where the bunches of long frames come from (`tools/control.mjs`) | an almost empty WebGPU page beside the game stalled at the same moments (within about 0.2 s, 5 minutes recorded). Alone, with no game running, the empty page still had 11 frames of 70 to 526 ms in 4 s. So they come from other GPU use on this machine |
+| 11:03 | real time, pixel ratio 2 (1512 x 900 window, drawn at 2268 x 1350), high, 10 s each | middle frame 16.6 to 16.9 ms in all six runs (headless Chrome is tied to 60 Hz). 95th percentile 18.5 to 20.2 ms in five; the WebGPU chase run fell into a bunch of long frames (134 ms) |
 
 ## Not tested
 A real gamepad, a real display's frame rate, other browsers, other GPUs, a human player. Sound was checked for names and peaks only; nobody has listened.
