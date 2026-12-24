@@ -1,7 +1,7 @@
 // the heart of the Titan: a caged star. Break its shield, leap in, three times
 import {T,RY,RX,RZ,S,mm,mul3,xp,norm,sub,len,lerp,clamp,damp,wrap,hyp,sm,rand} from './math.js'; import {table} from '../engine/assets.js'; import {Copy} from './copy.js';
 const seg2=(p,a,b)=>{const dx=b[0]-a[0],dz=b[2]-a[2],u=clamp(((p[0]-a[0])*dx+(p[2]-a[2])*dz)/(dx*dx+dz*dz+1e-6));return hyp(p[0]-a[0]-dx*u,p[2]-a[2]-dz*u);};
-export class Star{ constructor(W,pos){ this.W=W;this.pos=[...pos];this.big=true;this.boss=true;this.flying=true;this.name='THE HEART';this.kind='star';this.K={score:6000};this.maxHp=260*W.diff.hp;this.hp=this.maxHp;this.left=3;this.ai='idle';this.t=0;this.cd=2.4;this.flash=0;this.dizzy=false;this.rings=[];this.n=0;this.open=0;this.pulse=0;this.last='';this.spin=0;this.keepLock=false; }
+export class Star{ constructor(W,pos){ this.W=W;this.pos=[...pos];this.big=true;this.boss=true;this.flying=true;this.name='THE HEART';this.kind='star';this.K={score:6000};this.maxHp=400*W.diff.hp;this.hp=this.maxHp;this.left=3;this.ai='idle';this.t=0;this.cd=2.4;this.flash=0;this.dizzy=false;this.rings=[];this.n=0;this.open=0;this.pulse=0;this.last='';this.spin=0;this.keepLock=false; }
  barHp(){return(this.left-1+(this.dizzy?0:clamp(this.hp/this.maxHp)))/3;}
  targets(){return this.dead||this.dizzy||this.ai==='die'?[]:[{p:[this.pos[0],this.pos[1]-.6,this.pos[2]],r:3.5}];}
  leapTargets(){return this.dizzy?[{p:[this.pos[0],this.pos[1],this.pos[2]],r:.9,id:'star',range:26,pri:6}]:[];}

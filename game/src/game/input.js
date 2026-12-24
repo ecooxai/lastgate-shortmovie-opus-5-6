@@ -1,7 +1,7 @@
 // keyboard, mouse and gamepad turned into one small command object
 import {hyp} from './math.js';
-const BTN={light:['Mouse0','KeyJ'],heavy:['Mouse2','KeyK'],dodge:['ShiftLeft','ShiftRight','KeyL'],parry:['KeyF','KeyQ'],jump:['Space'],leap:['KeyE'],storm:['KeyR'],lock:['Tab','Mouse1','KeyT'],pause:['Escape','KeyP']};
-const PAD={light:[2],heavy:[3],dodge:[1],jump:[0],parry:[4],leap:[5],storm:[6],lock:[11],pause:[9]};
+const BTN={light:['Mouse0','KeyJ'],heavy:['Mouse2','KeyK'],dodge:['ShiftLeft','ShiftRight','KeyL'],parry:['KeyF','KeyQ'],jump:['Space'],leap:['KeyE'],storm:['KeyR'],lock:['Tab','Mouse1','KeyT'],pause:['Escape','KeyP'],c1:['Digit1'],c2:['Digit2'],c3:['Digit3']};
+const PAD={light:[2],heavy:[3],dodge:[1],jump:[0],parry:[4],leap:[5],storm:[6],lock:[11],pause:[9],c1:[14],c2:[12],c3:[15]};
 export class Input{ constructor(el){ this.el=el;this.down=new Set();this.pressed=new Set();this.mx=this.my=0;this.sens=+(localStorage.getItem('lg.sens')||1);this.inv=localStorage.getItem('lg.inv')==='1';this.on=false;this.pad=false;this.prev={};this.map={};for(const k in BTN)for(const c of BTN[k])this.map[c]=k;
   const key=(e,d)=>{ if(!this.on&&d)return; const c=e.code; if(this.map[c]||/^Key[WASD]$|^Arrow/.test(c))e.preventDefault(); if(d){if(!e.repeat){this.down.add(c);this.pressed.add(c);}this.pad=false;}else this.down.delete(c); };
   addEventListener('keydown',e=>key(e,true));addEventListener('keyup',e=>key(e,false)); addEventListener('blur',()=>{this.down.clear();this.onBlur?.();});
