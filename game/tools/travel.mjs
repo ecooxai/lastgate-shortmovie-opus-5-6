@@ -1,0 +1,7 @@
+// node tools/travel.mjs [backend] [waves] [base]: an Endless run through every place, with a hero who cannot die; reports each wave and what is held in memory
+import {chromium} from 'playwright-core'; const be=process.argv[2]||'webgpu',to=+(process.argv[3]||22),base=process.argv[4]||'http://localhost:5199';
+const b=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-webgpu','--use-angle=metal','--mute-audio']}); let bad=0;
+try{const p=await b.newPage({viewport:{width:960,height:540}});p.on('pageerror',e=>{bad++;console.log('ERR',e.message);});p.on('console',m=>{if(m.type()==='error'){bad++;console.log('CON',m.text());}});await p.goto(base+'/?auto&q=high&ch=endless&b='+be);await p.waitForFunction('window.ready');
+let w=0;const t0=Date.now();while(w<to&&Date.now()-t0<150000){const r=await p.evaluate(()=>{window.B??=G.makeBot({skill:.9,seed:2});const w=W.waveN;let i=0;for(;i<900&&W.waveN===w&&G.state==='play';i++){W.player.hp=Math.max(W.player.hp,80);step(1,1/60,B);}const m=W.E.r.info.memory;return{w:W.waveN,state:G.state,x:W.player.pos.map(v=>Math.round(v)),alive:W.enemies.filter(e=>!e.dead).map(e=>e.kind||e.name),geo:m.geometries,tex:m.textures,sc:W.E.scene.children.length,heap:Math.round(performance.memory.usedJSHeapSize/1e6),st:W.L.length,t:Math.round(W.real-W.t0)};});
+if(r.w!==w||r.stuck){console.log(JSON.stringify(r));w=r.w;}if(r.state!=='play'){console.log('ended',JSON.stringify(r));break;}await new Promise(f=>setTimeout(f,20));}
+console.log(be,'reached wave',w,bad?bad+' errors':'no errors');}finally{await b.close();}
