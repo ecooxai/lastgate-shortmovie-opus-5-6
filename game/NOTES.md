@@ -4,12 +4,12 @@ Run: `npm install`, `npm run dev`, then open http://localhost:5199/. Built versi
 WebGPU is the default. WebGL starts only when the player picks it on the start screen.
 
 ## What is in it
-- Chapter 1, The Avenue (6 stages): tutorial, sword bearers, throwers and shells, hunters, brutes, giant.
+- Chapter 1, The Avenue (6 stages): tutorial, sword bearers, throwers and shells, hunters, brutes, giant. People of the city run past at the start; in stage 2 three groups wait behind the wrecks and run for the gate when you reach them (they cannot be hurt).
 - Chapter 2, The Chase (4 stages): hover-bike down an endless street, copies on bikes, hunters, wreck rows, the Alpha, a crash into the tower.
 - Chapter 3, The Tower (5 stages): office, enemies through the windows, atrium, dark server hall with stalkers, gunship on the roof.
 - Chapter 4, The Bridge (5 stages): shelled run, brutes and throwers, rival duel.
 - Chapter 5, The Breach (5 stages): Titan beams, last line, Warden, the heart.
-- Endless: waves that grow, a giant every 5 waves (the gunship every 10th), stalkers from wave 5, a reward every 2. Best wave and score are kept in the browser.
+- Endless: waves that grow, through four places (avenue, bridge, breach, roof), five waves each and a boss at the end of each, then round again harder. Stalkers from wave 5, a reward every 2. Best wave and score are kept in the browser.
 - Fallen burning blades can be picked up, used as a second blade for 16 s, or thrown (G, gamepad RT).
 - Three difficulty levels, checkpoints with Continue, rewards between stages, cars that explode.
 
@@ -73,6 +73,7 @@ This is not a real display's fps. `batch` waits once per 10 frames, `frame` wait
 | 12:03 | camera pushed against the hero in tight places: two ideas tried, neither helped, both taken out | 24 bot fights per place and version: nearer than .95 m in 0.21 / 0.16 / 0.38 % of frames (office, atrium, server hall), at most 0.7 s at a time; sliding behind the hero in doorways 0.46 / 0.20 / 0.65 %; swinging round faster 0.23 / 0.22 / 0.40 %. Known limit |
 | 12:05 | tower walls dressed: wainscot, binder shelves, wall screens, notice boards, ducts | High 1080p, batch: office WebGPU 4.6, WebGL 7.7 ms; atrium 4.8 / 7.2. Bots win the chapter (normal WebGPU, hard WebGL), no errors |
 | 12:13 | Endless travels: avenue, bridge, breach, roof, five waves each with its own boss (giant, rival, Warden, gunship), then round again; the Titan's beam at the breach; waves hit harder from 11 on; the next place loads during play | tools/travel.mjs: 23 waves WebGPU, 44 waves WebGL without errors, geometries level off near 550, heap 100 to 177 MB. Same light as in the chapters. Bots that can die (normal, 9 runs): wave 10 to 31, 2.6 to 13 min. Try again from bridge, breach and roof works. High 1080p, wave 18: WebGPU 4.3, WebGL 5.7 ms |
+| 12:26 | Chapter 1: the film's people run for the gate at the start, and a rescue of three groups in stage 2. New `src/game/folk.js`, `tools/folk.mjs` (twelve poses a stride, head, hair and body in one mesh). Unused poses removed from the avenue. Sandbags are solid. Cloth no longer shines in the rain. Giants no longer appear on top of the player at the end of the street | Bots win on easy, normal, hard, both backends. High 1080p start of chapter 1: WebGPU 7.6, WebGL 10.3 ms, 300 draws (before 7.5 to 7.9 and 10.3, 290). Avenue 5.5 to 3.4 MB, people 2.3 MB. No new shader builds during play |
 
 ## Not tested
 A real gamepad, a real display's frame rate, other browsers, other GPUs, a human player. Sound was checked for names and peaks only; nobody has listened.
