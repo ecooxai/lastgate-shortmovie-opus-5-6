@@ -1,7 +1,7 @@
 // chapters are lists of stages; a stage is a generator that yields a number of seconds or a test to wait for
 import {Copy} from './copy.js'; import {Giant} from './giant.js'; import {Hunter} from './hunter.js'; import {titanList} from '../../../js/titan.mjs'; import {robotInst} from '../../../js/robotrig.mjs'; import {over} from './giant.js'; import {table} from '../engine/assets.js'; import {Level} from './level.js'; import {LOOKS} from '../engine/looks.js'; import {layouts,loadBundle} from '../engine/assets.js'; import {Star} from './star.js'; import {shell} from './props.js'; import {rand,pick,clamp,T,RY,S,mm,mul3} from './math.js';
 export const FIRES=[[-13.2,.6,22,1.5],[13.4,.8,38,1.7],[-9.2,.7,52,1.2],[9.4,.5,60,1.2],[-13.8,.8,74,1.8],[13.6,.5,-12,1],[9,.9,7,.9]];
-const SOLID=[[/^(car\d|bus|p_jersey|k_)/,{}],[/^rub/,{min:.55,low:.5}],[/^(p_lamp|p_sig|p_pole)/,{}]];
+const SOLID=[[/^(car\d|bus|p_jersey|k_)/,{}],[/^rub/,{min:.55,low:.5}],[/^(p_lamp|p_signal|p_pole)/,{post:.17}]];
 export class Director{ constructor(W){this.W=W;this.gen=null;this.wait=0;this.test=null;}
  run(g,done){this.gen=g;this.wait=0;this.test=null;this.done=done;}
  update(dt){ if(!this.gen)return; if(this.wait>0){this.wait-=dt;if(this.wait>0)return;} if(this.test){if(!this.test())return;this.test=null;} for(let n=0;n<8;n++){const r=this.gen.next();if(r.done){this.gen=null;this.done?.();return;}if(typeof r.value==='function'){this.test=r.value;if(!this.test())return;this.test=null;}else{this.wait=r.value||0;if(this.wait>0)return;}} } }

@@ -1,5 +1,5 @@
 // third person camera
-import {clamp,damp,dampAng,lerp,wrap,hyp,rand} from './math.js';
+import {meshes} from '../engine/assets.js'; import {xp,clamp,damp,dampAng,lerp,wrap,hyp,rand} from './math.js';
 export class Cam{ constructor(W){ this.W=W;this.yaw=0;this.pitch=.16;this.dist=4.6;this.d=4.6;this.p=[0,1.5,0];this.trauma=0;this.fov=58;this.kick=0;this.pos=[0,2,-5];this.look=[0,1.5,0];this.shot=null;this.t=0;this.idle=0; }
  snap(yaw){ this.yaw=yaw;this.pitch=.14;const p=this.W.player.pos;this.p=[p[0],p[1]+1.5,p[2]];this.d=this.dist; }
  shake(k){this.trauma=Math.min(1,Math.max(this.trauma,k));}
@@ -14,5 +14,7 @@ export class Cam{ constructor(W){ this.W=W;this.yaw=0;this.pitch=.16;this.dist=4
   const L=W.level,fl=L.y+.28; let t=1; if(b[1]<fl)t=Math.min(t,(a[1]-fl)/(a[1]-b[1])); const B=L.cam; for(const [i,lo,hi] of[[0,B.x0,B.x1],[2,B.z0,B.z1]]){if(b[i]<lo)t=Math.min(t,(a[i]-lo)/(a[i]-b[i]));if(b[i]>hi)t=Math.min(t,(hi-a[i])/(b[i]-a[i]));} t=clamp(Math.min(t,L.ray(a,b,.22)),.1,1); const want=this.dist*t; this.d=want<this.d?damp(this.d,want,30,dt):damp(this.d,want,4,dt); const u=clamp(this.d/this.dist,.05,1);
   this.pos=[lerp(a[0],b[0],u),lerp(a[1],b[1],u),lerp(a[2],b[2],u)]; let look=[this.pos[0]+fx*10,this.pos[1]+fy*10,this.pos[2]+fz*10]; let pos=this.pos,fv=this.fov;
   this.glook=look; if(this.shot){const s=this.shot;s.t+=dt;const r=s.f(s.t/s.d,s.t);if(r){pos=r.pos;look=r.look;fv=r.fov||50;}if(s.t>=s.d){this.shot=null;s.end?.();}}
-  const s=this.trauma**2*W.shakeK,T=this.t*31,n=(q)=>Math.sin(T*1.0+q*17)*.6+Math.sin(T*1.7+q*5.3)*.4; c.fov=fv;c.position.set(pos[0]+n(1)*s*.10,pos[1]+n(2)*s*.10,pos[2]+n(3)*s*.10); c.lookAt(look[0]+n(4)*s*.35,look[1]+n(5)*s*.35,look[2]+n(6)*s*.2); c.rotateZ(n(7)*s*.035); c.updateProjectionMatrix();c.updateMatrixWorld(); this.lookAt=look; }
+  const s=this.trauma**2*W.shakeK,T=this.t*31,n=(q)=>Math.sin(T*1.0+q*17)*.6+Math.sin(T*1.7+q*5.3)*.4; c.fov=fv;c.position.set(pos[0]+n(1)*s*.10,pos[1]+n(2)*s*.10,pos[2]+n(3)*s*.10); c.lookAt(look[0]+n(4)*s*.35,look[1]+n(5)*s*.35,look[2]+n(6)*s*.2); c.rotateZ(n(7)*s*.035); c.updateProjectionMatrix();c.updateMatrixWorld(); this.lookAt=look; c.near=this.clear(c.position,P,this.shot); c.updateProjectionMatrix(); }
+ // parts of a giant between the camera and the soldier are cut away, so that the fight stays visible
+ clear(c,P,shot){ if(shot)return .1; let n=.1; const a=[c.x,c.y,c.z],b=[P.pos[0],P.pos[1]+1.1,P.pos[2]],d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],L=Math.hypot(...d);if(L<1.6)return .1; for(const e of this.W.enemies){ if(!e.big||!e.rig||P.distTo(e)>26)continue; for(const q of e.rig.list){ const g=meshes['r_'+q.part]||meshes[q.part];if(!g)continue;const C=xp(q.M,g.c),s=Math.hypot(q.M[0],q.M[4],q.M[8]),r=g.r*s*.62; const u=clamp(((C[0]-a[0])*d[0]+(C[1]-a[1])*d[1]+(C[2]-a[2])*d[2])/(L*L)),m=Math.hypot(a[0]+d[0]*u-C[0],a[1]+d[1]*u-C[1],a[2]+d[2]*u-C[2]); if(m<r+.25)n=Math.max(n,Math.min(L-1.25,u*L+r)); } } return this.near=damp(this.near||.1,n,18,1/60); }
  play(d,f,end){this.shot={t:0,d,f,end};} }
