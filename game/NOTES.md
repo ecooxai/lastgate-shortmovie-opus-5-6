@@ -5,15 +5,18 @@ WebGPU is the default. WebGL starts only when the player picks it on the start s
 
 ## What is in it
 - Chapter 1, The Avenue (6 stages): tutorial, sword bearers, throwers and shells, hunters, brutes, giant.
-- Chapter 2, The Bridge (5 stages): shelled run, brutes and throwers, rival duel.
-- Chapter 3, The Breach (5 stages): Titan beams, last line, Warden, the heart.
-- Endless: waves that grow, a giant every 5 waves, a reward every 2. Best wave and score are kept in the browser.
+- Chapter 2, The Tower (5 stages): office, enemies through the windows, atrium, dark server hall with stalkers, gunship on the roof.
+- Chapter 3, The Bridge (5 stages): shelled run, brutes and throwers, rival duel.
+- Chapter 4, The Breach (5 stages): Titan beams, last line, Warden, the heart.
+- Endless: waves that grow, a giant every 5 waves (the gunship every 10th), stalkers from wave 5, a reward every 2. Best wave and score are kept in the browser.
+- Fallen burning blades can be picked up, used as a second blade for 16 s, or thrown (G, gamepad RT).
 - Three difficulty levels, checkpoints with Continue, rewards between stages, cars that explode.
 
 ## Tools
 - `tools/view.mjs name query js…` pictures; `tools/run.mjs query seconds skill` bot plays a chapter (env TEMPO, SEED, BASE)
 - `tools/flow.mjs [base]` start screen, keys, pause, death, retry, backend choice, with and without WebGPU
 - `tools/bench.mjs` frame cost on both backends; `tools/audio.mjs` sound names and peaks; `tools/title.mjs` start screen pictures
+- `tools/pad.mjs` simulated gamepad; `tools/hitch.mjs` long frames; `tools/frame.mjs` how well the camera frames the fight
 
 ## How frame cost is measured
 Headless Chrome on the shared Mac. The bot plays, each frame is submitted and the GPU is waited for: ms = CPU + GPU.
@@ -28,6 +31,11 @@ This is not a real display's fps. `batch` waits once per 10 frames, `frame` wait
 | 08:36 | throwers, brutes, shells, cars, rewards, longer chapters, harder balance | bot finishes all chapters on easy, normal, hard; endless ends at wave 27, 17 (normal), 7 (hard) |
 | 08:38 | start screen pictures | ch1 stage 2 high 1080p, batch: WebGPU 8.7 ms, WebGL 13.0 ms; 291 / 279 draws; 3.4 M triangles over all passes; load 300 / 970 ms from the local server |
 | 08:41 | built version checked | flow test passes with and without WebGPU, bot finishes all chapters on WebGL, no console errors |
+| 08:45 to 09:10 | The Tower and the gunship; camera rises over obstacles; warm-up covers high places | 1080p high, batch: tower 3.5 to 4.7 ms WebGPU, 5.3 to 7.3 ms WebGL; no new pipelines during play |
+| 09:28 | burning blades, streaked blade trail, limit on summed flashes | bots win ch1, ch3, ch4 (hard) on WebGPU and ch2 on WebGL |
+| 09:28 | fixed: the tower lost all ambient light (a NaN from the new camera, so it came in after 08:45) | median picture brightness of tower stage 0: 17 before, 66 after (0 to 255) |
+| 09:28 | new camera against old, tower stages 0 to 3, 4 runs of 60 s each | camera nearer than 2.2 m: 7.8/4.2/4.7/1.9 % against 12.0/9.1/13.1/8.1 %. Locked enemy out of picture: 11.4/16.6/4.8/0.8 % against 5.7/16.9/9.2/0.3 %, so worse in stage 0. An earlier 40 s comparison was thrown away: it ran with the light bug |
+| 09:40 | built version (24 MB) checked with flow and bots, no errors | 1080p high, batch, WebGPU / WebGL ms: avenue 8.9 / 8.5, tower 4.3 / 8.3, bridge 3.4 / 4.3, breach 6.2 / 23.2. Breach WebGL repeated three times: 9.4, 7.5, 7.6, so 23.2 is taken as noise from the shared machine |
 
 ## Not tested
 A real gamepad, a real display's frame rate, other browsers, other GPUs, a human player. Sound was checked for names and peaks only; nobody has listened.
