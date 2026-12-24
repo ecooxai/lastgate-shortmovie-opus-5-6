@@ -11,6 +11,7 @@ const BUNDLES={
  hunter:{rules:[[/^n_(hook|leg|jaw|tail)$/,.05,.006,.15],[/^n_/,.045,.005,.12]]},
  avenue:{layout:'avenue',rules:[[/^b\d$/,.50,.0012,.16],[/^car[23]$/,.05,.004,.1],[/^car[01]$/,.10,.004,.1],[/^rub\d$/,.045,.02,.12],[/^t\d$/,.40,.002,.2],[/^bk\d$/,.30,.003,.15],[/^p_bags$/,.10,.01,0],[/^(p_|k_|walk|road|w_sheet)/,1,0,0],[/^g_(frame|door)$/,.05,.003,0],[/^g_hall$/,1,0,0],[/^civ\d$/,.12,.006,0],[/^cr\d[0-5]$/,.10,.008,0],[/^cu\d[0-5]$/,.06,.008,0]]},
  bridge:{layout:'bridge',rules:[[/^o_(bridge|deck|dress|water)$/,1,0,0],[/^b_main$/,.08,.004,0],[/^b_/,.10,.005,0]]},
+ ship:{rules:[[/^ship$/,.07,.003,.12]]},
  breach:{layout:'breach',rules:[[/^w_seg$/,.45,.0012,0],[/^w_far$/,1,0,0],[/^w_(ground|deck)$/,1,0,0]]},
  titan:{layout:'heart',rules:[[/^t[ts]_/,1,0,0],[/^x_/,.7,.001,0]]},
 };

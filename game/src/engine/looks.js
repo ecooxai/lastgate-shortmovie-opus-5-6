@@ -1,6 +1,9 @@
 const n=v=>{const l=Math.hypot(...v);return v.map(x=>x/l);};
 export const LOOKS={
  storm:{sky:{zen:[.05,.075,.105],hor:[.36,.40,.46],cloudLit:[.30,.36,.44],cloudDark:[.040,.052,.072],sunDir:n([.38,.62,.55]),sunCol:[.5,.45,.4],glow:[.50,.24,.09],glowAz:.2,glowW:.6,cover:.8},sun:[1.1,1.25,1.55],amb:[.16,.19,.25],wet:1,rain:1,puddle:.018,fog:.0085,fogH:26,exposure:1.3,env:.42,sat:1.06},
+ // a low sun has found a gap under the storm
+ tower:{sky:{zen:[.07,.09,.13],hor:[.62,.40,.28],cloudLit:[.62,.44,.36],cloudDark:[.055,.058,.078],sunDir:n([.80,.27,.30]),sunCol:[4.5,2.4,1.0],glow:[1.2,.50,.16],glowAz:1.21,glowW:.9,cover:.72},sun:[7.4,3.7,1.5],amb:[.30,.33,.40],wet:.12,rain:.12,puddle:-.05,fog:.0036,fogH:200,exposure:1.12,env:.42,lit:1.4,sat:1.06},
+ roof:{sky:{zen:[.045,.06,.09],hor:[.44,.33,.30],cloudLit:[.40,.34,.36],cloudDark:[.038,.044,.062],sunDir:n([.70,.34,.45]),sunCol:[1.6,.8,.4],glow:[1.1,.42,.12],glowAz:1.0,glowW:.9,cover:.85},sun:[2.5,1.7,1.5],amb:[.22,.25,.32],wet:1,rain:1,puddle:.012,fog:.0045,fogH:200,exposure:1.25,env:.5,lit:1.8,sat:1.06},
  sunset:{sky:{zen:[.10,.17,.30],hor:[1.25,.62,.27],cloudLit:[1.5,1.05,.72],cloudDark:[.20,.18,.21],sunDir:n([-.52,.26,.82]),sunCol:[6,3.7,1.8],glow:[1.5,.65,.22],glowAz:-.56,glowW:1,cover:.55},sun:[8.6,4.5,2.0],amb:[.46,.44,.50],wet:.5,rain:0,puddle:.03,fog:.0022,fogH:60,exposure:.9,env:.8,lit:.3},
  breach:{sky:{zen:[.03,.05,.10],hor:[.10,.105,.17],cloudLit:[.155,.165,.245],cloudDark:[.03,.036,.055],sunDir:n([.42,.42,.80]),sunCol:[.3,.4,.6],glow:[.95,.25,.07],glowAz:.29,glowW:.8,cover:.7},sun:[1.7,2.1,3.0],amb:[.32,.40,.54],wet:.45,rain:.25,puddle:-.01,fog:.0035,fogH:70,exposure:1.6,env:1.2},
  heart:{sky:{zen:[.010,.008,.010],hor:[.05,.022,.012],cloudLit:[.03,.02,.018],cloudDark:[.006,.005,.006],sunDir:n([.2,.9,.3]),sunCol:[0,0,0],glow:[.4,.12,.03],glowAz:.29,glowW:1,cover:.3},sun:[1.2,.8,.6],amb:[.25,.18,.15],wet:.3,rain:0,puddle:-.06,fog:.006,fogH:200,exposure:1.5,env:1} };
