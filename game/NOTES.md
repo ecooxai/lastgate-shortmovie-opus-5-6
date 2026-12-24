@@ -36,6 +36,10 @@ This is not a real display's fps. `batch` waits once per 10 frames, `frame` wait
 | 09:28 | fixed: the tower lost all ambient light (a NaN from the new camera, so it came in after 08:45) | median picture brightness of tower stage 0: 17 before, 66 after (0 to 255) |
 | 09:28 | new camera against old, tower stages 0 to 3, 4 runs of 60 s each | camera nearer than 2.2 m: 7.8/4.2/4.7/1.9 % against 12.0/9.1/13.1/8.1 %. Locked enemy out of picture: 11.4/16.6/4.8/0.8 % against 5.7/16.9/9.2/0.3 %, so worse in stage 0. An earlier 40 s comparison was thrown away: it ran with the light bug |
 | 09:40 | built version (24 MB) checked with flow and bots, no errors | 1080p high, batch, WebGPU / WebGL ms: avenue 8.9 / 8.5, tower 4.3 / 8.3, bridge 3.4 / 4.3, breach 6.2 / 23.2. Breach WebGL repeated three times: 9.4, 7.5, 7.6, so 23.2 is taken as noise from the shared machine |
+| 09:42 | camera: raised view keeps enemy and hero in the picture, swings out of corners, levels after a fight. `tools/frame.mjs q sec seeds` now uses seeded runs and repeats exactly | 8 seeds of 45 s, too near (<2.2 m): office 10.1 % (before 08:45), 5.3 % (4851d8c), 2.3 % now; lower than both in all 8 stages tested. The unseeded figures in the row at 09:28 are weaker evidence than these |
+| 09:47 | fixed: enemies meant to break in through the tower windows almost always fell short and dropped down the front, in every seed looked at. Earlier tower wins and tower balance figures were made with those enemies missing | 18 runs: none lost now |
+| 09:47 | fixed: enemies ran against furniture and cars without going round | 6 seeds of 60 s, 7 stages: longest jam 46.5 s before, 2.5 s after; jammed share of far chases in the office 50.7 % before, 3.6 % after |
+| 09:47 | full chapters after these changes | bot wins ch1, ch2 (hard), ch3, ch4 on WebGPU and ch2 on WebGL, no errors |
 
 ## Not tested
 A real gamepad, a real display's frame rate, other browsers, other GPUs, a human player. Sound was checked for names and peaks only; nobody has listened.
