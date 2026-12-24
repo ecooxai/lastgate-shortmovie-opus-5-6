@@ -67,6 +67,7 @@ This is not a real display's fps. `batch` waits once per 10 frames, `frame` wait
 | 11:28 | the camera keeps the hero in view while an enemy high in the air is locked | the same 36 seeded fights before and after (54,000 frames): hero low in the picture with a high enemy locked in 22 frames before, 9 after; worst position -1.45 before (out of view), -1.12 after (still just out, for a few frames). Gunship: 0.6 % of the time at the edge before, 0 after |
 | 11:36 | tower: the film's low gold sun. No window got any sun before (computed); one of 46 towers is left out and the sun turned, lighter walls, warm haze, server hall still dark | pictures beside the film. High 1080p, batch: office WebGPU 4.5 ms, WebGL 7.7 ms; atrium 3.8 / 6.1 ms. Bots win on normal (WebGPU) and hard (WebGL) |
 | 11:36 | the hero is not drawn while the camera is forced closer than 0.8 m | happens in 6 of 20,000 frames over five stages |
+| 11:43 | roof under a clear sky with the skyline sunk round it, bridge in gold haze, both after the film; start pictures for the two taken again | pictures beside the film. High 1080p, batch: roof WebGPU 3.5 ms, WebGL 4.3 ms; bridge 3.2 / 3.8 ms. Bots win roof (hard WebGPU, normal WebGL) and bridge (both), no errors |
 
 ## Not tested
 A real gamepad, a real display's frame rate, other browsers, other GPUs, a human player. Sound was checked for names and peaks only; nobody has listened.
