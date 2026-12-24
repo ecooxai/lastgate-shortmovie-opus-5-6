@@ -33,7 +33,7 @@ export class Copy extends Fighter{ constructor(W,pos,kind='copy',o={}){ const K=
   if(a!=='fly'&&a!=='drop'){ this.vel[0]=damp(this.vel[0],vx,acc,dt);this.vel[2]=damp(this.vel[2],vz,acc,dt); }
   this.speed=(a==='chase'||a==='circle')?hyp(this.vel[0],this.vel[2]):0;if(this.speed>.2)this.dir=dampAng(this.dir,wrap(Math.atan2(this.vel[0],this.vel[2])-this.yaw),12,dt); this.integrate(dt,{grav:a==='fly'?17:26,free:a==='drop'}); this.lookAt=d<14&&!this.clip?[P.pos[0],P.pos[1]+1.5,P.pos[2]]:null; this.animate(dt); }
  get offer(){return this.ai==='kneel'&&!this.dead;}
- leapTargets(){ return this.dead?[]:[{p:[this.pos[0],this.pos[1]+1.0,this.pos[2]],r:.6,id:'body',range:this.ai==='kneel'?26:17,pri:this.ai==='kneel'?6:0}]; }
+ leapTargets(){ return this.dead||this.pos[1]-this.W.player.pos[1]>3.5?[]:[{p:[this.pos[0],this.pos[1]+1.0,this.pos[2]],r:.6,id:'body',range:this.ai==='kneel'?26:17,pri:this.ai==='kneel'?6:0}]; }
  // the last blow against the rival
  onLeap(P){ if(this.ai!=='kneel')return false; const W=this.W; let t=0,n=0; const d=norm([this.pos[0]-P.pos[0],0,this.pos[2]-P.pos[2]]); const at=[this.pos[0]-d[0]*1.05,this.pos[1],this.pos[2]-d[2]*1.05],yaw=Math.atan2(d[0],d[2]); this.yaw=yaw+Math.PI; P.vel=[0,0,0];P.inv=9;P.state='attack';P.play('thrust');P.t=0;this.offered=true; W.ui?.prompt(); const side=[d[2],0,-d[0]];
   W.cam.play(3.4,(u,q)=>{const a=lerp(.5,-.35,sm(Math.min(1,q/3)));const r=2.7-.4*Math.min(1,q);return{pos:[at[0]+side[0]*r+d[0]*a*2,at[1]+1.25,at[2]+side[2]*r+d[2]*a*2],look:[at[0]+d[0]*.55,at[1]+1.02,at[2]+d[2]*.55],fov:44};});
