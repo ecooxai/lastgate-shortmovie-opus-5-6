@@ -7,7 +7,7 @@ WebGPU is the default. WebGL starts only when the player picks it on the start s
 - Chapter 1, The Avenue (6 stages): tutorial, sword bearers, throwers and shells, hunters, brutes, giant. People of the city run past at the start; in stage 2 three groups wait behind the wrecks and run for the gate when you reach them (they cannot be hurt).
 - Chapter 2, The Chase (4 stages): hover-bike down an endless street, copies on bikes, hunters, wreck rows, the Alpha, a crash into the tower.
 - Chapter 3, The Tower (5 stages): office, enemies through the windows, atrium, dark server hall with stalkers, gunship on the roof.
-- Chapter 4, The Bridge (5 stages): shelled run, brutes and throwers, rival duel.
+- Chapter 4, The Bridge (6 stages): shield bearers, shelled run, three gun posts, brutes and throwers, rival duel.
 - Chapter 5, The Breach (5 stages): Titan beams, last line, Warden, the heart.
 - Endless: waves that grow, through four places (avenue, bridge, breach, roof), five waves each and a boss at the end of each, then round again harder. Stalkers from wave 5, a reward every 2. Best wave and score are kept in the browser.
 - Fallen burning blades can be picked up, used as a second blade for 16 s, or thrown (G, gamepad RT).
@@ -81,6 +81,7 @@ This is not a real display's fps. `batch` waits once per 10 frames, `frame` wait
 | 12:49 | Gun posts: new enemy and a new bridge stage 'Silence the guns' (three guns, red beam, bursts stopped by cover, parry returns them); also in the breach and Endless from wave 7, dropped from above | bots win ch3 on easy, normal, hard, ch4 from stage 2; Endless WebGPU to wave 40, WebGL to 24, geometries 550, heap 110-147 MB, no errors; built version flow 31, pad 17, lost 8 |
 | 12:54 | Long GPU waits seen in hitch runs explained: an empty control page (tools/control-gpu.mjs) gets the same clusters on this shared machine, up to 747 ms with nothing of the game running; the regular 50-100 ms frame came from the test's own pause every 200 frames | no new shaders and no first uploads in play on either backend; CPU 2-4 ms per frame |
 | 12:55 | Objective hint brighter and larger; HUD text grows on tall screens (1.2x from 1000 px, 1.5x from 1300 px) | looked at 1280x720, 1920x1080, 2560x1440, 2560x1080 |
+| 12:58 | Balance: healing now depends on difficulty (1.2 / .8 / .45), because longer fights with more kills had made Last Stand too easy | 4 runs each, weak (.3) / average (.6) bot, deaths on hard: ch1 0/0, ch2 3/3, ch3 1/1, ch4 5/3; on normal 0/0, 1/1, 0/0, 0/0; all 64 runs finished |
 
 ## Not tested
 A real gamepad, a real display's frame rate, other browsers, other GPUs, a human player. Sound was checked for names and peaks only; nobody has listened.
