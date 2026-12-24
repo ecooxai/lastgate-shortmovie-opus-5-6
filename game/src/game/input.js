@@ -10,7 +10,7 @@ export class Input{ constructor(el){ this.el=el;this.down=new Set();this.pressed
   document.addEventListener('pointerlockchange',()=>{const was=this.locked;this.locked=document.pointerLockElement===el;if(was&&!this.locked&&this.on)this.onUnlock?.();}); document.addEventListener('pointerlockerror',()=>{this.noLock=true;}); }
  grab(){ if(this.el.requestPointerLock){const p=this.el.requestPointerLock();p?.catch?.(()=>{});}else this.noLock=true; }
  free(){ if(document.pointerLockElement)document.exitPointerLock(); }
- clear(){this.down.clear();this.pressed.clear();this.mx=this.my=0;}
+ clear(){for(const n in PAD)this.prev[n]=true;this.down.clear();this.pressed.clear();this.mx=this.my=0;}
  // camYaw: where the camera looks
  read(camYaw,dt){ const d=this.down,k=c=>d.has(c)?1:0; let f=k('KeyW')+k('ArrowUp')-k('KeyS')-k('ArrowDown'),s=k('KeyD')+k('ArrowRight')-k('KeyA')-k('ArrowLeft'); const out={hit:{},held:{},lx:this.mx*.0023*this.sens,ly:this.my*.0021*this.sens*(this.inv?-1:1),wheel:this.wheel||0}; this.mx=this.my=0;this.wheel=0;
   for(const n in BTN){out.held[n]=BTN[n].some(c=>d.has(c));out.hit[n]=BTN[n].some(c=>this.pressed.has(c));} this.pressed.clear(); let l=hyp(f,s);if(l>1){f/=l;s/=l;l=1;}
